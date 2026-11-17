@@ -28,4 +28,6 @@ if [ "${SEED_DEMO_DATA:-0}" = "1" ]; then
 fi
 
 echo "Starting MittiCheck on port ${PORT:-3000}"
-exec node node_modules/next/dist/bin/next start -H "${HOSTNAME:-0.0.0.0}" -p "${PORT:-3000}"
+# Always listen on all interfaces: Docker overwrites $HOSTNAME with the container ID, which would make
+# Next.js bind only to that name and leave the proxy (Traefik/Dokploy) unable to connect ("Bad Gateway").
+exec node node_modules/next/dist/bin/next start -H "${BIND_HOST:-0.0.0.0}" -p "${PORT:-3000}"
