@@ -17,7 +17,7 @@ export const dynamic = "force-dynamic";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("verify");
-  return { title: t("title"), robots: { index: false } };
+  return { title: t("title"), description: t("metaDescription"), robots: { index: false } };
 }
 
 export default async function VerifyPage({ params }: { params: Promise<{ code: string }> }) {

@@ -98,7 +98,7 @@ export default async function AdminReports({ searchParams }: { searchParams: Pro
       {reports.length === 0 ? (
         <EmptyState icon={FileText} title={t("admin.reports.empty")} body={t("admin.reports.emptyBody")} />
       ) : (
-        <div className="min-w-0 overflow-x-auto rounded-[10px] border border-border bg-surface">
+        <div className="relative min-w-0 overflow-x-auto rounded-[10px] border border-border bg-surface">
           <table className="w-full min-w-[760px] text-sm">
             <caption className="sr-only">{t("admin.reports.title")}</caption>
             <thead className="border-b border-border bg-sunken text-left text-xs font-semibold uppercase tracking-wide text-ink-2">

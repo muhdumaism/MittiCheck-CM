@@ -134,10 +134,10 @@ export function SlotPicker({ labs, value, onChange, excludeSlotId, hideLabs }: {
                 >
                   <span className="text-xs font-semibold uppercase">{formatDate(d.date, locale, { weekday: "short" })}</span>
                   <span className="tnum text-lg font-bold leading-tight">{formatDate(d.date, locale, { day: "numeric" })}</span>
-                  <span className={cn("tnum text-[11px] font-semibold leading-tight", selected ? "text-primary-fg" : disabled ? "text-ink-3" : "text-primary-ink")}>
+                  <span aria-hidden className={cn("tnum text-[11px] font-semibold leading-tight", selected ? "text-primary-fg" : disabled ? "text-ink-3" : "text-primary-ink")}>
                     {d.closed ? t("book.closed") : d.seats === 0 ? t("book.full") : d.seats}
                   </span>
-                  <span className="sr-only">{d.closed ? "" : t("common.seatsLeft", { count: d.seats })}</span>
+                  <span className="sr-only">{d.closed ? t("book.closed") : t("common.seatsLeft", { count: d.seats })}</span>
                 </button>
               );
             })}
@@ -163,6 +163,7 @@ export function SlotPicker({ labs, value, onChange, excludeSlotId, hideLabs }: {
                   type="button"
                   role="radio"
                   aria-checked={selected}
+                  data-slot-id={s.id}
                   disabled={disabled}
                   onClick={() => onChange({ labId, date: selectedDay.date, slotId: s.id, startTime: s.startTime, endTime: s.endTime })}
                   className={cn(

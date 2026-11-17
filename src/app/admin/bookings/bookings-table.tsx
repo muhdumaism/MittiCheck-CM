@@ -270,7 +270,7 @@ export function BookingsTable({
       {rows.length === 0 ? (
         <EmptyState icon={ClipboardList} title={ta("empty")} body={ta("emptyBody")} action={currentQuery ? <Button variant="secondary" onClick={() => router.push(pathname)}>{ta("clearFilters")}</Button> : undefined} />
       ) : (
-        <div className={cn("min-w-0 overflow-x-auto rounded-[10px] border border-border bg-surface transition-opacity", pending && "opacity-60")}>
+        <div className={cn("relative min-w-0 overflow-x-auto rounded-[10px] border border-border bg-surface transition-opacity", pending && "opacity-60")}>
           <table className="w-full min-w-[860px] border-collapse text-sm">
             <caption className="sr-only">{ta("title")}</caption>
             <thead className="border-b border-border bg-sunken text-xs text-ink-2">
@@ -309,7 +309,7 @@ export function BookingsTable({
                     />
                   </td>
                   <td className="px-3 py-2">
-                    <button type="button" onClick={(e) => (e.stopPropagation(), openRow(r.id))} className="tnum font-semibold text-ink underline-offset-4 hover:underline">
+                    <button type="button" onClick={(e) => (e.stopPropagation(), openRow(r.id))} className="tnum whitespace-nowrap font-semibold text-ink underline-offset-4 hover:underline">
                       {r.code}
                     </button>
                   </td>

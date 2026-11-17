@@ -42,7 +42,7 @@ export default async function ResultsQueue() {
       {queue.length === 0 ? (
         <EmptyState icon={FlaskConical} title={t("admin.results.empty")} body={t("admin.results.emptyBody")} action={{ label: t("admin.nav.checkin"), href: "/admin/checkin" }} />
       ) : (
-        <div className="min-w-0 overflow-x-auto rounded-[10px] border border-border bg-surface">
+        <div className="relative min-w-0 overflow-x-auto rounded-[10px] border border-border bg-surface">
           <table className="w-full min-w-[720px] text-sm">
             <caption className="sr-only">{t("admin.results.title")}</caption>
             <thead className="border-b border-border bg-sunken text-left text-xs font-semibold uppercase tracking-wide text-ink-2">
@@ -61,7 +61,7 @@ export default async function ResultsQueue() {
                 const overdue = age > b.testType.turnaroundDays;
                 return (
                   <tr key={b.id}>
-                    <td className="tnum px-3 py-2.5 font-semibold text-ink">
+                    <td className="tnum whitespace-nowrap px-3 py-2.5 font-semibold text-ink">
                       {b.sample?.sampleCode}
                       <span className="block text-xs font-normal text-ink-2">{b.code}</span>
                     </td>

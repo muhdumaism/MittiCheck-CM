@@ -12,7 +12,7 @@ import { formatPhone } from "@/lib/phone";
 import { ErrorBox, PageHeader } from "@/components/ui/states";
 import { StatusBadge } from "@/components/booking/status";
 import { TonePill } from "@/components/soil/rating-pill";
-import { TrendChart } from "@/components/soil/trend-chart";
+import { TrendChartLazy as TrendChart } from "@/components/soil/trend-chart-lazy";
 import { buttonVariants } from "@/components/ui/button";
 import { formatDate, formatTime } from "@/lib/utils";
 import { AddFarmForFarmer } from "./add-farm";

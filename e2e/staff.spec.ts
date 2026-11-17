@@ -10,7 +10,7 @@ test.describe("lab staff", () => {
     // Front desk: find by code, collect sample, label opens.
     await page.goto("/admin/checkin");
     await page.getByLabel("Booking code or phone number").fill(booking.code);
-    await page.getByRole("button", { name: "Search" }).click();
+    await page.getByRole("button", { name: "Search", exact: true }).click();
     await page.getByRole("link", { name: new RegExp(booking.code) }).click();
     await page.getByLabel("Depth (cm)").fill("20");
     await page.getByRole("button", { name: "Collect sample" }).click();

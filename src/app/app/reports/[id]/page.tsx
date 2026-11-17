@@ -13,7 +13,7 @@ import type { RecommendationSet } from "@/lib/soil/recommendations";
 import { ResultsTable } from "@/components/soil/results-table";
 import { RecommendationsView } from "@/components/soil/recommendations-view";
 import { ReportActions } from "@/components/soil/share-buttons";
-import { TrendChart } from "@/components/soil/trend-chart";
+import { TrendChartLazy as TrendChart } from "@/components/soil/trend-chart-lazy";
 import { formatDate, formatDateTime } from "@/lib/utils";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -135,7 +135,7 @@ export default async function ReportDetail({ params }: { params: Promise<{ id: s
         <div className="flex flex-col items-start gap-2 sm:items-center sm:text-center">
           <div className="w-32 rounded-[8px] border border-border bg-white p-1.5" role="img" aria-label={t("reports.verifyLink")} dangerouslySetInnerHTML={{ __html: qr }} />
           <p className="max-w-[12rem] text-xs text-ink-2">{t("reports.verifyHint")}</p>
-          <Link href={`/verify/${report.verifyCode}`} className="tnum text-sm font-semibold text-primary-ink underline underline-offset-4">
+          <Link href={`/verify/${report.verifyCode}`} className="tnum inline-flex min-h-11 items-center text-sm font-semibold text-primary-ink underline underline-offset-4">
             {report.verifyCode}
           </Link>
         </div>

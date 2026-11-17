@@ -102,7 +102,7 @@ export default async function LandingPage() {
                     </p>
                     <p className="mt-1 flex items-center gap-1.5 text-sm text-ink-2">
                       <Phone className="size-4 shrink-0" aria-hidden />
-                      <a className="tnum underline-offset-4 hover:underline" href={`tel:${lab.phone}`}>
+                      <a className="tnum inline-flex min-h-11 items-center underline-offset-4 hover:underline" href={`tel:${lab.phone}`}>
                         {lab.phone}
                       </a>
                     </p>

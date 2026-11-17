@@ -300,10 +300,10 @@ async function main() {
   const upcoming = rameshBookings.find((b) => b.status === "BOOKED");
   const latestReport = rameshBookings.find((b) => b.status === "REPORT_READY" && b.reports.length);
   if (upcoming) {
-    await prisma.notification.create({ data: { userId: ramesh.id, type: "booking_confirmed", title: "Booking confirmed", body: `Your soil test ${upcoming.code} is booked at ${upcoming.slot.lab.name} on ${upcoming.slot.date}, ${upcoming.slot.startTime}.`, link: `/app/bookings?highlight=${upcoming.id}`, createdAt: upcoming.createdAt } });
+    await prisma.notification.create({ data: { userId: ramesh.id, type: "booking_confirmed", title: "Booking confirmed", body: `Your soil test ${upcoming.code} is booked at ${upcoming.slot.lab.name}.`, params: { code: upcoming.code, lab: upcoming.slot.lab.name, date: upcoming.slot.date, time: upcoming.slot.startTime }, link: `/app/bookings?highlight=${upcoming.id}`, createdAt: upcoming.createdAt } });
   }
   if (latestReport) {
-    await prisma.notification.create({ data: { userId: ramesh.id, type: "report_ready", title: "Your soil report is ready", body: `Report for booking ${latestReport.code} is ready. Open it to see your results and advice.`, link: `/app/reports/${latestReport.reports[0].id}`, createdAt: latestReport.reports[0].publishedAt ?? new Date() } });
+    await prisma.notification.create({ data: { userId: ramesh.id, type: "report_ready", title: "Your soil report is ready", body: `Report for booking ${latestReport.code} is ready. Open it to see your results and advice.`, params: { code: latestReport.code }, link: `/app/reports/${latestReport.reports[0].id}`, createdAt: latestReport.reports[0].publishedAt ?? new Date() } });
   }
 
   await prisma.auditLog.create({ data: { actorId: admin.id, action: "seed", entity: "system", details: { note: "Demo data loaded" } } });

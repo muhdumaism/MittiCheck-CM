@@ -15,22 +15,26 @@ test.describe("capacity", () => {
     const date = await dateChip.getAttribute("data-date");
     await dateChip.click();
     const timeGroup = page.getByRole("radiogroup", { name: "Time" });
-    await timeGroup.getByRole("radio").filter({ hasText: "10:00" }).click();
+    const timeChip = timeGroup.locator("[role=radio]:not([disabled])").first();
+    const slotId = (await timeChip.getAttribute("data-slot-id"))!;
+    await timeChip.click();
     await page.getByRole("button", { name: "Next" }).last().click();
     await page.getByRole("radio", { name: "Soybean" }).click();
 
     // Someone else takes the last seat before we confirm.
-    const lab = await db.lab.findUniqueOrThrow({ where: { code: "NSK" } });
-    const slot = await db.slot.findFirstOrThrow({ where: { labId: lab.id, date: date!, startTime: "10:00" } });
+    const slot = await db.slot.findUniqueOrThrow({ where: { id: slotId } });
     await db.slot.update({ where: { id: slot.id }, data: { capacity: slot.bookedCount } });
 
     await page.getByRole("button", { name: "Confirm booking" }).last().click();
     await expect(page.getByText("Sorry, this slot just filled up. Please pick another time.")).toBeVisible();
     await expect(page).toHaveURL(/step=3/);
 
-    // The full slot is now shown as such and can't be picked.
-    await page.locator(`[data-date="${date}"]`).click();
-    const full = timeGroup.getByRole("radio").filter({ hasText: "10:00" });
+    // The full slot is now shown as such and can't be picked. (If it was the day's last open slot,
+    // the whole day is marked Full and disabled too.)
+    const day = page.locator(`[data-date="${date}"]`);
+    if (await day.isEnabled()) await day.click();
+    else await expect(day).toContainText("Full");
+    const full = timeGroup.locator(`[data-slot-id="${slotId}"]`);
     await expect(full).toBeDisabled();
     await expect(full).toContainText("Full");
     expect(await db.booking.count({ where: { slotId: slot.id, farmer: { phone: "9800000003" } } })).toBe(0);

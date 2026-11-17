@@ -46,7 +46,7 @@ export function StaffManager({ staff, labs, meId }: { staff: Staff[]; labs: { id
       <Button className="self-start" onClick={() => setInviting(true)}>
         <UserPlus aria-hidden /> {t("invite")}
       </Button>
-      <div className="min-w-0 overflow-x-auto rounded-[10px] border border-border bg-surface">
+      <div className="relative min-w-0 overflow-x-auto rounded-[10px] border border-border bg-surface">
         <table className={cn("w-full min-w-[720px] text-sm", pending && "opacity-60")}>
           <caption className="sr-only">{t("title")}</caption>
           <thead className="border-b border-border bg-sunken text-left text-xs font-semibold uppercase tracking-wide text-ink-2">

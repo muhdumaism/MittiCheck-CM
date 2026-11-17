@@ -9,8 +9,8 @@ import { revealOtpInUi } from "@/lib/sms";
 import { LoginFlow } from "./login-flow";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getTranslations("login");
-  return { title: t("title") };
+  const t = await getTranslations();
+  return { title: t("login.title"), description: t("meta.description") };
 }
 
 const DEMO_ACCOUNTS = [

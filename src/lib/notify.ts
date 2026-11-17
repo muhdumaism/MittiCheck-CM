@@ -2,6 +2,7 @@ import { prisma } from "@/lib/db";
 import { getTranslator } from "@/i18n/translator";
 import { sendSmsSafe } from "@/lib/sms";
 import { getSmsTemplateOverrides } from "@/lib/settings";
+import { displayVars } from "@/lib/notification-text";
 
 export type NotificationType =
   | "booking_confirmed"
@@ -31,14 +32,15 @@ export async function notify(userId: string, type: NotificationType, vars: Recor
   const user = await prisma.user.findUnique({ where: { id: userId }, select: { phone: true, language: true } });
   if (!user) return;
   const { t, locale } = await getTranslator(user.language);
-  const title = t(`notifications.${type}.title`, vars);
-  const body = t(`notifications.${type}.body`, vars);
-  await prisma.notification.create({ data: { userId, type, title, body, link } });
+  const shown = displayVars(vars, locale);
+  const title = t(`notifications.${type}.title`, shown);
+  const body = t(`notifications.${type}.body`, shown);
+  await prisma.notification.create({ data: { userId, type, title, body, params: vars, link } });
 
   if (SMS_TYPES.includes(type)) {
     const overrides = await getSmsTemplateOverrides();
     const base = process.env.APP_URL ?? "http://localhost:3000";
-    const smsVars = { ...vars, link: link ? `${base}${link}` : base };
+    const smsVars = { ...shown, link: link ? `${base}${link}` : base };
     const override = overrides[locale]?.[type];
     const text = override ? fill(override, smsVars) : t(`sms.${type}`, smsVars);
     await sendSmsSafe({ to: user.phone, body: text, template: type, vars: smsVars });

@@ -38,7 +38,7 @@ export function TrendChart({ points, params, ranges }: { points: TrendPoint[]; p
             aria-checked={p === param}
             onClick={() => setParam(p)}
             className={cn(
-              "inline-flex h-10 shrink-0 items-center rounded-full border px-3.5 text-sm font-semibold transition-colors duration-150",
+              "inline-flex h-11 min-w-11 shrink-0 items-center justify-center rounded-full border px-3.5 text-sm font-semibold transition-colors duration-150",
               p === param ? "border-primary bg-primary text-primary-fg" : "border-border bg-surface text-ink-2 hover:text-ink",
             )}
           >
@@ -48,7 +48,7 @@ export function TrendChart({ points, params, ranges }: { points: TrendPoint[]; p
       </div>
       <div className="h-56 w-full" aria-hidden>
         <ResponsiveContainer width="100%" height="100%">
-          <LineChart data={data} margin={{ top: 8, right: 12, bottom: 0, left: -8 }}>
+          <LineChart accessibilityLayer={false} data={data} margin={{ top: 8, right: 12, bottom: 0, left: -8 }}>
             <CartesianGrid stroke="var(--border)" vertical={false} />
             {okBand && <ReferenceArea y1={bandLo ?? yMin} y2={Math.min(bandHi ?? yMax, yMax)} fill="var(--ok-bg)" fillOpacity={0.8} />}
             <XAxis dataKey="label" tick={{ fill: "var(--ink-2)", fontSize: 12 }} tickLine={false} axisLine={{ stroke: "var(--border)" }} />
@@ -63,7 +63,7 @@ export function TrendChart({ points, params, ranges }: { points: TrendPoint[]; p
       </div>
       <details className="text-sm">
         <summary className="inline-flex min-h-10 cursor-pointer items-center font-semibold text-primary-ink">{t("reports.trendTable")}</summary>
-        <div className="mt-2 overflow-x-auto">
+        <div className="relative mt-2 overflow-x-auto">
           <table className="tnum w-full min-w-[420px] text-left text-sm">
             <thead className="text-xs uppercase text-ink-2">
               <tr>

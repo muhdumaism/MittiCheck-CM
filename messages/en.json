@@ -129,6 +129,13 @@
     }
   },
   "home": {
+    "moreDetails": "More details",
+    "countLow": "{count} low",
+    "countMedium": "{count} medium",
+    "countOk": "{count} fine",
+    "needsAttention": "Needs attention",
+    "moreAttention": "+{count} more in the full report",
+    "allFine": "All results are in a good range.",
     "greeting": "Namaste, {name}",
     "subtitle": "Here is where your soil tests stand.",
     "nextBooking": "Your next soil test",
@@ -148,6 +155,7 @@
     "activeLimit": "You have {count} active bookings. You can have up to 3 at a time."
   },
   "status": {
+    "stepOf": "Step {step} of {total} · {status}",
     "BOOKED": "Booked",
     "SAMPLE_COLLECTED": "Sample collected",
     "IN_TESTING": "Testing",
@@ -435,6 +443,7 @@
     "staff_invite": "MittiCheck: You have been added as staff at {lab}. Log in with this mobile number at {link}"
   },
   "verify": {
+    "metaDescription": "Check that a MittiCheck soil test report is genuine by its report code.",
     "title": "Report verification",
     "genuine": "Genuine MittiCheck report",
     "genuineBody": "This report was issued by the lab below and has not been changed.",

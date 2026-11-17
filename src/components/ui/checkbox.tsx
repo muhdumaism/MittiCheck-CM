@@ -8,7 +8,7 @@ export function Checkbox({ className, ...props }: C.CheckboxProps) {
   return (
     <C.Root
       className={cn(
-        "peer inline-flex size-5 shrink-0 items-center justify-center rounded-[5px] border border-border-strong bg-surface text-primary-fg transition-colors data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=indeterminate]:border-primary data-[state=indeterminate]:bg-primary",
+        "peer relative inline-flex size-5 shrink-0 after:absolute after:-inset-3 after:content-[''] items-center justify-center rounded-[5px] border border-border-strong bg-surface text-primary-fg transition-colors data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=indeterminate]:border-primary data-[state=indeterminate]:bg-primary",
         className,
       )}
       {...props}

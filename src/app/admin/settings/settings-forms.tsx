@@ -118,7 +118,7 @@ export function SmsTemplatesForm({ names, initial, defaults, keys }: { names: Re
     >
       <div role="tablist" aria-label={tc("language")} className="flex gap-1.5">
         {Object.entries(names).map(([l, name]) => (
-          <button key={l} type="button" role="tab" aria-selected={lang === l} onClick={() => setLang(l)} className={`inline-flex h-9 items-center rounded-full border px-3 text-sm font-semibold ${lang === l ? "border-primary bg-primary-tint text-primary-ink" : "border-border bg-surface text-ink-2"}`}>
+          <button key={l} type="button" role="tab" aria-selected={lang === l} onClick={() => setLang(l)} className={`inline-flex h-11 items-center rounded-full border px-3.5 text-sm font-semibold ${lang === l ? "border-primary bg-primary-tint text-primary-ink" : "border-border bg-surface text-ink-2"}`}>
             {name}
           </button>
         ))}

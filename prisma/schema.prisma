@@ -226,6 +226,8 @@ model Notification {
   type      String
   title     String
   body      String
+  /// Raw template values (code, lab, date, time…) so the text can be re-rendered in the viewer's current language.
+  params    Json?
   link      String?
   readAt    DateTime?
   createdAt DateTime  @default(now())

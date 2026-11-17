@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { localizeNotification } from "@/lib/notification-text";
 import { Bell } from "lucide-react";
 import { requirePageUser } from "@/lib/auth/session";
 import { prisma } from "@/lib/db";
@@ -14,8 +15,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function NotificationsPage() {
   const user = await requirePageUser(["FARMER"]);
-  const t = await getTranslations("notificationsUi");
-  const items = await prisma.notification.findMany({ where: { userId: user.id }, orderBy: { createdAt: "desc" }, take: 100 });
+  const [t, tAll, locale] = await Promise.all([getTranslations("notificationsUi"), getTranslations(), getLocale()]);
+  const items = (await prisma.notification.findMany({ where: { userId: user.id }, orderBy: { createdAt: "desc" }, take: 100 })).map((n) => localizeNotification(n, tAll, locale));
   const unread = items.filter((n) => !n.readAt).length;
   return (
     <div>

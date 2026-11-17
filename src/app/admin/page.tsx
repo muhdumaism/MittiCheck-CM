@@ -87,7 +87,7 @@ export default async function Dashboard() {
           {d.deficiency.length === 0 ? (
             <p className="py-6 text-sm text-ink-2">{t("admin.dashboard.noReports")}</p>
           ) : (
-            <div className="overflow-x-auto">
+            <div className="relative overflow-x-auto">
               <table className="tnum w-full min-w-[460px] text-sm">
                 <thead className="text-left text-xs uppercase text-ink-2">
                   <tr>

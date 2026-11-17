@@ -36,7 +36,7 @@ export function TestTypesManager({ tests }: { tests: TestType[] }) {
       <Button className="self-start" onClick={() => setEditing("new")}>
         <Plus aria-hidden /> {t("admin.testTypes.add")}
       </Button>
-      <div className="min-w-0 overflow-x-auto rounded-[10px] border border-border bg-surface">
+      <div className="relative min-w-0 overflow-x-auto rounded-[10px] border border-border bg-surface">
         <table className="w-full min-w-[720px] text-sm">
           <caption className="sr-only">{t("admin.testTypes.title")}</caption>
           <thead className="border-b border-border bg-sunken text-left text-xs font-semibold uppercase tracking-wide text-ink-2">

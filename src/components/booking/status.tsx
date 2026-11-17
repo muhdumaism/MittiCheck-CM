@@ -34,9 +34,22 @@ export function StatusBadge({ status, className }: { status: BookingStatus; clas
 }
 
 /** Compact horizontal 4-step progress for the home card. */
-export function StatusStepper({ status }: { status: BookingStatus }) {
+export function StatusStepper({ status, compact }: { status: BookingStatus; compact?: boolean }) {
   const t = useTranslations("status");
   const current = FLOW.indexOf(status);
+  if (compact) {
+    // Slim bar with only the current step named (used on the home screen).
+    return (
+      <div>
+        <div className="grid grid-cols-4 gap-1" aria-hidden>
+          {FLOW.map((s, i) => (
+            <span key={s} className={cn("h-1.5 rounded-full", i <= current ? "bg-primary" : "bg-sunken")} />
+          ))}
+        </div>
+        <p className="mt-1.5 text-xs font-semibold text-ink-2">{t("stepOf", { step: current + 1, total: FLOW.length, status: t(status) })}</p>
+      </div>
+    );
+  }
   return (
     <ol className="grid grid-cols-4 gap-1.5" aria-label={t("timeline")}>
       {FLOW.map((s, i) => {

@@ -59,7 +59,7 @@ export default async function FarmersPage({ searchParams }: { searchParams: Prom
       {farmers.length === 0 ? (
         <EmptyState icon={Users} title={t("admin.farmers.empty")} body={t("admin.farmers.emptyBody")} />
       ) : (
-        <div className="min-w-0 overflow-x-auto rounded-[10px] border border-border bg-surface">
+        <div className="relative min-w-0 overflow-x-auto rounded-[10px] border border-border bg-surface">
           <table className="w-full min-w-[680px] text-sm">
             <caption className="sr-only">{t("admin.farmers.title")}</caption>
             <thead className="border-b border-border bg-sunken text-left text-xs font-semibold uppercase tracking-wide text-ink-2">
