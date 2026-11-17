@@ -68,7 +68,7 @@ Defaults are in `src/config/soil-ranges.ts` and can be overridden at Admin → R
 
 The container creates/updates database tables on every start (`prisma db push`; set `SKIP_DB_PUSH=1` to turn this off).
 
-**PostgreSQL instead of SQLite:** add build argument `DB_PROVIDER=postgresql` (Dokploy → Build args) and set `DATABASE_URL=postgresql://…` (e.g. a Dokploy Postgres service). No volume is needed then.
+**PostgreSQL instead of SQLite:** just set `DATABASE_URL=postgresql://…` (e.g. a Dokploy Postgres service's internal URL). The container detects it on start and switches Prisma to PostgreSQL. No volume is needed then. (The optional build argument `DB_PROVIDER=postgresql` does the switch at build time instead, saving a few seconds per start.)
 
 **Docker Compose:** `docker-compose.yml` runs the same image with a named volume; use Dokploy's *Compose* type or locally: `SESSION_SECRET=$(openssl rand -hex 32) docker compose up --build`.
 

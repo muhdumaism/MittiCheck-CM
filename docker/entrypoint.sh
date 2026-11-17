@@ -13,6 +13,19 @@ if [ -z "$APP_URL" ]; then
   echo "WARNING: APP_URL is not set; SMS links and report QR codes will point to http://localhost:3000." >&2
 fi
 
+# Pick the Prisma provider from DATABASE_URL, so one image works with SQLite or PostgreSQL
+# (no build argument needed). Regenerates the client only when the provider has to change.
+case "$DATABASE_URL" in
+  postgres://*|postgresql://*) WANT_PROVIDER=postgresql ;;
+  file:*) WANT_PROVIDER=sqlite ;;
+  *) echo "ERROR: DATABASE_URL must start with postgresql:// (or file: for SQLite)." >&2; exit 1 ;;
+esac
+if ! grep -Eq "^[[:space:]]*provider[[:space:]]*=[[:space:]]*\"$WANT_PROVIDER\"" prisma/schema.prisma; then
+  echo "Switching database provider to $WANT_PROVIDER…"
+  sed -i -E "s/^([[:space:]]*provider[[:space:]]*=[[:space:]]*)\"(sqlite|postgresql)\"/\1\"$WANT_PROVIDER\"/" prisma/schema.prisma
+  node node_modules/prisma/build/index.js generate
+fi
+
 if [ "${SKIP_DB_PUSH:-0}" != "1" ]; then
   echo "Syncing database schema…"
   node node_modules/prisma/build/index.js db push --skip-generate
