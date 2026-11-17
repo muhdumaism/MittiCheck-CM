@@ -1,0 +1,276 @@
+// MittiCheck data model.
+// Development uses SQLite. For PostgreSQL run `npm run db:pg:schema`, which
+// writes prisma/postgres/schema.prisma with the provider switched; the models
+// themselves are portable (no SQLite-only features are used).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  FARMER
+  STAFF
+  ADMIN
+}
+
+enum Irrigation {
+  RAINFED
+  CANAL
+  BOREWELL
+  OPEN_WELL
+  DRIP
+  SPRINKLER
+}
+
+enum BookingStatus {
+  BOOKED
+  SAMPLE_COLLECTED
+  IN_TESTING
+  REPORT_READY
+  CANCELLED
+  NO_SHOW
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  WAIVED
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String   @default("")
+  phone     String   @unique
+  role      Role     @default(FARMER)
+  language  String   @default("en")
+  village   String?
+  district  String?
+  state     String?
+  createdAt DateTime @default(now())
+  isActive  Boolean  @default(true)
+
+  staffLabs        StaffLab[]
+  farms            Farm[]
+  bookings         Booking[]      @relation("FarmerBookings")
+  bookingsCreated  Booking[]      @relation("BookingCreatedBy")
+  statusEvents     StatusEvent[]
+  samplesCollected Sample[]
+  reportsVerified  Report[]
+  notifications    Notification[]
+  auditLogs        AuditLog[]
+  savedViews       SavedView[]
+}
+
+model Lab {
+  id        String   @id @default(cuid())
+  name      String
+  code      String   @unique
+  address   String
+  district  String
+  state     String
+  phone     String
+  openTime  String // "HH:mm", lab-local (IST)
+  closeTime String
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  staff StaffLab[]
+  slots Slot[]
+}
+
+model StaffLab {
+  userId String
+  labId  String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lab    Lab    @relation(fields: [labId], references: [id], onDelete: Cascade)
+
+  @@id([userId, labId])
+}
+
+model TestType {
+  id             String  @id @default(cuid())
+  name           String
+  nameHi         String
+  description    String
+  descriptionHi  String  @default("")
+  price          Int // rupees
+  turnaroundDays Int
+  parameters     Json // string[] of parameter keys, e.g. ["ph","ec","oc","n"]
+  isActive       Boolean @default(true)
+  sortOrder      Int     @default(0)
+
+  bookings Booking[]
+}
+
+model Slot {
+  id          String   @id @default(cuid())
+  labId       String
+  date        String // "YYYY-MM-DD" in IST
+  startTime   String // "HH:mm"
+  endTime     String
+  startsAt    DateTime // absolute instant of date+startTime in IST, for comparisons
+  capacity    Int
+  bookedCount Int      @default(0)
+  isBlocked   Boolean  @default(false)
+
+  lab      Lab       @relation(fields: [labId], references: [id], onDelete: Cascade)
+  bookings Booking[]
+
+  @@unique([labId, date, startTime])
+  @@index([labId, date])
+}
+
+model Farm {
+  id           String     @id @default(cuid())
+  farmerId     String
+  label        String
+  surveyNumber String?
+  village      String
+  areaAcres    Float
+  irrigation   Irrigation
+  lastCrop     String?
+  createdAt    DateTime   @default(now())
+
+  farmer   User      @relation(fields: [farmerId], references: [id], onDelete: Cascade)
+  bookings Booking[]
+}
+
+model Booking {
+  id            String        @id @default(cuid())
+  code          String        @unique
+  farmerId      String
+  farmId        String
+  slotId        String
+  testTypeId    String
+  plannedCrop   String
+  status        BookingStatus @default(BOOKED)
+  paymentStatus PaymentStatus @default(PENDING)
+  notes         String?
+  createdById   String?
+  reminderSentAt DateTime?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  farmer    User          @relation("FarmerBookings", fields: [farmerId], references: [id])
+  createdBy User?         @relation("BookingCreatedBy", fields: [createdById], references: [id])
+  farm      Farm          @relation(fields: [farmId], references: [id])
+  slot      Slot          @relation(fields: [slotId], references: [id])
+  testType  TestType      @relation(fields: [testTypeId], references: [id])
+  events    StatusEvent[]
+  sample    Sample?
+  reports   Report[]
+
+  @@index([farmerId, status])
+  @@index([slotId])
+  @@index([status])
+}
+
+model StatusEvent {
+  id          String        @id @default(cuid())
+  bookingId   String
+  status      BookingStatus
+  changedById String?
+  note        String?
+  createdAt   DateTime      @default(now())
+
+  booking   Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  changedBy User?   @relation(fields: [changedById], references: [id])
+
+  @@index([bookingId])
+  @@index([createdAt])
+}
+
+model Sample {
+  id            String   @id @default(cuid())
+  bookingId     String   @unique
+  sampleCode    String   @unique
+  collectedAt   DateTime @default(now())
+  collectedById String
+  depthCm       Int
+  condition     String // NORMAL | MOIST | DRY | CONTAMINATED
+
+  booking     Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  collectedBy User    @relation(fields: [collectedById], references: [id])
+}
+
+model Report {
+  id              String    @id @default(cuid())
+  bookingId       String
+  values          Json // { ph, ec, oc, n, p, k, s, zn, fe, mn, cu, b }
+  ratings         Json // { [param]: rating key }
+  recommendations Json // { now: Rec[], next: Rec[] }
+  remarks         String?
+  verifyCode      String?   @unique // set on publish
+  publishedAt     DateTime?
+  verifiedById    String?
+  version         Int       @default(1)
+  isCurrent       Boolean   @default(true)
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  booking    Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  verifiedBy User?   @relation(fields: [verifiedById], references: [id])
+
+  @@index([bookingId])
+  @@index([publishedAt])
+}
+
+model Notification {
+  id        String    @id @default(cuid())
+  userId    String
+  type      String
+  title     String
+  body      String
+  link      String?
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, readAt])
+}
+
+model OtpCode {
+  phone      String   @id
+  codeHash   String
+  expiresAt  DateTime
+  attempts   Int      @default(0)
+  lastSentAt DateTime @default(now())
+}
+
+// Key/value settings editable by admins (rating ranges, report footer, SMS template overrides).
+model Setting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt
+}
+
+// Admin actions that are not booking status changes (those live in StatusEvent).
+model AuditLog {
+  id        String   @id @default(cuid())
+  actorId   String?
+  action    String
+  entity    String
+  entityId  String?
+  details   Json?
+  createdAt DateTime @default(now())
+
+  actor User? @relation(fields: [actorId], references: [id])
+
+  @@index([createdAt])
+}
+
+model SavedView {
+  id        String   @id @default(cuid())
+  userId    String
+  name      String
+  query     String
+  createdAt DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}

@@ -1,0 +1,15 @@
+node_modules/
+.next/
+.next-e2e/
+.cache/
+*.db
+*.db-journal
+.env
+coverage/
+playwright-report/
+test-results/
+next-env.d.ts
+*.tsbuildinfo
+prisma/postgres/
+public/reports-cache/
+env.sh

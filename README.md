@@ -1,0 +1,80 @@
+# MittiCheck
+
+Book soil-testing slots and read digital Soil Health reports. Farmers use a mobile-first app (`/app`); lab staff and admins use `/admin`.
+
+## Quick start
+
+```bash
+npm install
+npm run db:reset   # creates prisma/dev.db and loads demo data (refuses to run against a non-SQLite DB unless SEED_ALLOW_REMOTE=1)
+npm run dev        # http://localhost:3000
+```
+
+Copy `.env.example` to `.env` first if `.env` is missing.
+
+## Demo logins (OTP shown on screen and in the server console in dev)
+
+| Role | Phone |
+|---|---|
+| Farmer (Ramesh Patil, Nashik) | 9800000001 |
+| Lab staff, Nashik | 9000000002 |
+| Lab staff, Ludhiana | 9000000003 |
+| Admin | 9000000001 |
+
+Any other 10-digit number signs up as a new farmer. Public verify page example: `/verify/DEMO0001`.
+
+## Environment variables
+
+| Name | Purpose |
+|---|---|
+| `DATABASE_URL` | `file:./dev.db` (SQLite) or a Postgres URL |
+| `SESSION_SECRET` | 32+ chars, signs session cookies and hashes OTPs |
+| `CRON_SECRET` | protects `/api/cron/reminders` (Bearer header or `?secret=`) |
+| `APP_URL` | public base URL, used in SMS links and QR codes |
+| `SMS_PROVIDER` | `console` (default) or `msg91` |
+| `MSG91_AUTH_KEY`, `MSG91_SENDER_ID`, `MSG91_TEMPLATE_<NAME>` / `MSG91_TEMPLATE_ID` | MSG91 stub (DLT templates) |
+| `SHOW_DEV_OTP=1` | show OTPs on screen in a production demo using the console provider |
+
+## Scripts
+
+- `npm run lint`, `npm run typecheck`, `npm test` (Vitest: ratings, recommendations, rules, OTP, booking service including the 20-concurrent-bookings capacity test)
+- `npm run test:e2e:install` once, then `npm run test:e2e` (builds into `.next-e2e`, uses `prisma/e2e.db`, port 3100)
+- `node scripts/make-icons.mjs` regenerates PWA icons
+
+## Languages
+
+Each `messages/<code>.json` is a language; add a file (copy `en.json`, translate, set `meta.languageName`) and rebuild. `tests/unit/i18n.test.ts` checks that every language has the same keys and placeholders.
+
+## Soil rating ranges
+
+Defaults are in `src/config/soil-ranges.ts` and can be overridden at Admin → Rating ranges. **They must be verified with the partner lab.** Recommendation rules are in `src/config/recommendation-rules.ts` and crop doses in `src/config/crops.ts`.
+
+## Deploying with Dokploy (Docker)
+
+1. In Dokploy create an **Application**, connect this GitHub repo, and set **Build Type = Dockerfile** (path `Dockerfile`).
+2. Add a **volume** (Advanced → Mounts): volume mount at `/app/data`. The SQLite database lives there, so it survives redeploys.
+3. **Environment** (Environment tab):
+   ```
+   SESSION_SECRET=<openssl rand -hex 32>
+   CRON_SECRET=<another random string>
+   APP_URL=https://your-domain.example
+   SMS_PROVIDER=console
+   SHOW_DEV_OTP=1        # demo only: shows login codes on screen until real SMS is set up
+   SEED_DEMO_DATA=1      # optional: loads demo labs/farmers into an EMPTY database on first start
+   ```
+4. **Domains**: add your domain, container port `3000`, HTTPS on. HTTPS is required: login cookies are `Secure` in production.
+5. **Reminders**: add a Dokploy *Schedule* (or any cron) that runs daily at 18:00 IST:
+   `curl -fsS -H "Authorization: Bearer $CRON_SECRET" https://your-domain.example/api/cron/reminders`
+
+The container creates/updates database tables on every start (`prisma db push`; set `SKIP_DB_PUSH=1` to turn this off).
+
+**PostgreSQL instead of SQLite:** add build argument `DB_PROVIDER=postgresql` (Dokploy → Build args) and set `DATABASE_URL=postgresql://…` (e.g. a Dokploy Postgres service). No volume is needed then.
+
+**Docker Compose:** `docker-compose.yml` runs the same image with a named volume; use Dokploy's *Compose* type or locally: `SESSION_SECRET=$(openssl rand -hex 32) docker compose up --build`.
+
+## Deploying (Vercel + Neon/Supabase Postgres)
+
+1. Create a Postgres database and set `DATABASE_URL`, `SESSION_SECRET`, `CRON_SECRET`, `APP_URL`.
+2. Run `npm run db:pg:schema` and set the Vercel build command to `prisma generate --schema prisma/postgres/schema.prisma && next build`. Then push the schema once with `npx prisma db push --schema prisma/postgres/schema.prisma`.
+3. Optional demo data: `SEED_ALLOW_REMOTE=1 npx tsx prisma/seed.ts` (this deletes all existing data).
+4. `vercel.json` schedules the reminder cron daily at 18:00 IST.

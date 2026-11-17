@@ -1,0 +1,20 @@
+# For Dokploy's "Docker Compose" type, or to try the image locally:
+#   SESSION_SECRET=$(openssl rand -hex 32) docker compose up --build
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      SESSION_SECRET: ${SESSION_SECRET:?set SESSION_SECRET (32+ random characters)}
+      CRON_SECRET: ${CRON_SECRET:-change-me}
+      APP_URL: ${APP_URL:-http://localhost:3000}
+      SMS_PROVIDER: ${SMS_PROVIDER:-console}
+      SHOW_DEV_OTP: ${SHOW_DEV_OTP:-1}
+      SEED_DEMO_DATA: ${SEED_DEMO_DATA:-1}
+    volumes:
+      - mitticheck-data:/app/data
+
+volumes:
+  mitticheck-data:

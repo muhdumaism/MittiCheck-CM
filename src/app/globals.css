@@ -1,0 +1,210 @@
+@import "tailwindcss";
+
+/* Dark mode follows data-theme on <html> (set before paint from the saved choice or the OS setting). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  --bg: #faf7f2;
+  --surface: #ffffff;
+  --sunken: #f2ede4;
+  --ink: #1f1b16;
+  --ink-2: #5c544a;
+  /* Spec muted is #8A8176; darkened slightly so small text passes WCAG AA (4.9:1 on --bg). */
+  --ink-3: #736a5f;
+  --border: #e3dcd0;
+  --border-strong: #cfc6b8;
+  --primary: #2f5d3a;
+  --primary-hover: #264d30;
+  --primary-fg: #ffffff;
+  --primary-ink: #2f5d3a;
+  --primary-tint: #e6efe7;
+  --accent: #b5562f;
+  --accent-tint: #f7e9e2;
+  --low: #b42318;
+  --low-bg: #fdecea;
+  --medium: #b54708;
+  --medium-bg: #fef3e2;
+  --ok: #2f6b3a;
+  --ok-bg: #e7f3e9;
+  --focus: #b5562f;
+  --shadow-pop: 0 8px 24px -8px rgb(31 27 22 / 0.18), 0 1px 2px rgb(31 27 22 / 0.06);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --bg: #151310;
+  --surface: #1d1a16;
+  --sunken: #110f0d;
+  --ink: #f1ece4;
+  --ink-2: #c9c0b4;
+  --ink-3: #a39a8e;
+  --border: #34302a;
+  --border-strong: #4a443b;
+  --primary: #3f7a4c;
+  --primary-hover: #4a8a58;
+  --primary-fg: #ffffff;
+  --primary-ink: #8cc79a;
+  --primary-tint: #1f3325;
+  --accent: #e08a63;
+  --accent-tint: #3a2419;
+  --low: #f4a39a;
+  --low-bg: #3a1d1a;
+  --medium: #f5b971;
+  --medium-bg: #3a2a14;
+  --ok: #93cf9f;
+  --ok-bg: #1c3121;
+  --focus: #e08a63;
+  --shadow-pop: 0 8px 24px -8px rgb(0 0 0 / 0.6), 0 0 0 1px rgb(255 255 255 / 0.04);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-fg: var(--primary-fg);
+  --color-primary-ink: var(--primary-ink);
+  --color-primary-tint: var(--primary-tint);
+  --color-accent: var(--accent);
+  --color-accent-tint: var(--accent-tint);
+  --color-low: var(--low);
+  --color-low-bg: var(--low-bg);
+  --color-medium: var(--medium);
+  --color-medium-bg: var(--medium-bg);
+  --color-ok: var(--ok);
+  --color-ok-bg: var(--ok-bg);
+
+  --font-sans: var(--font-ui), var(--font-deva), ui-sans-serif, system-ui, sans-serif;
+
+  /* Type scale: 13 / 15 / 17 / 20 / 24 / 32 */
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.125rem;
+  --text-sm: 0.9375rem;
+  --text-sm--line-height: 1.375rem;
+  --text-base: 1.0625rem;
+  --text-base--line-height: 1.6rem;
+  --text-lg: 1.25rem;
+  --text-lg--line-height: 1.75rem;
+  --text-xl: 1.5rem;
+  --text-xl--line-height: 2rem;
+  --text-2xl: 2rem;
+  --text-2xl--line-height: 2.5rem;
+
+  --radius-card: 10px;
+  --radius-ctl: 8px;
+  --shadow-pop: var(--shadow-pop);
+  --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--text-base--line-height);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Hindi script needs a little more line height to keep matras clear. */
+:lang(hi) body,
+:lang(hi) {
+  --font-sans: var(--font-deva), var(--font-ui), ui-sans-serif, system-ui, sans-serif;
+}
+:lang(hi) body {
+  line-height: 1.7;
+}
+
+h1, h2, h3, h4 {
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+:lang(hi) h1, :lang(hi) h2, :lang(hi) h3 {
+  letter-spacing: 0;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--primary-tint);
+}
+
+/* Skeleton shimmer, disabled for reduced motion. */
+@keyframes mc-pulse {
+  50% { opacity: 0.55; }
+}
+.skeleton {
+  background: var(--sunken);
+  border-radius: 6px;
+  animation: mc-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes mc-fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+.route-fade {
+  animation: mc-fade-in 180ms var(--ease-out) both;
+}
+
+@keyframes mc-sheet-in {
+  from { transform: translateY(16px); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes mc-overlay-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.anim-sheet { animation: mc-sheet-in 200ms var(--ease-out) both; }
+.anim-overlay { animation: mc-overlay-in 150ms ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Hide scrollbars on horizontal chip strips but keep them scrollable. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Safe-area padding for the mobile bottom tab bar. */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Print: only the printable region is shown (sample labels, reports). */
+@media print {
+  body { background: #fff !important; color: #000 !important; }
+  .no-print { display: none !important; }
+  .print-only { display: block !important; }
+  @page { margin: 10mm; }
+}
+.print-only { display: none; }
