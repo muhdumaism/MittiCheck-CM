@@ -51,6 +51,10 @@ export const getCurrentUser = cache(async (): Promise<CurrentUser | null> => {
   if (!session) return null;
   const user = await prisma.user.findUnique({ where: { id: session.sub }, include: { staffLabs: true } });
   if (!user || !user.isActive) return null;
+  // The role is also baked into the cookie (the middleware routes on it). If an admin changed this
+  // user's role since they logged in, the cookie is stale: treat it as signed out so they log in
+  // again and get a fresh one, instead of bouncing between /app and /admin forever.
+  if (user.role !== session.role) return null;
   const { staffLabs, ...rest } = user;
   return { ...rest, labId: staffLabs[0]?.labId ?? null };
 });
