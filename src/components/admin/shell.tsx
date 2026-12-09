@@ -156,7 +156,7 @@ export function AdminShell({ user, labs, labScope, labName, appName, children }:
               title={t("search.open")}
             >
               <Search className="size-4 shrink-0" aria-hidden />
-              <span className="sr-only flex-1 truncate text-left sm:not-sr-only">{t("search.placeholder")}</span>
+              <span className="sr-only flex-1 truncate text-left sm:not-sr-only sm:min-w-0 sm:overflow-hidden sm:whitespace-nowrap">{t("search.placeholder")}</span>
               <kbd aria-hidden className="hidden rounded border border-border bg-sunken px-1.5 text-xs font-semibold sm:inline">Ctrl K</kbd>
             </button>
             {isAdmin ? (
