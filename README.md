@@ -61,10 +61,13 @@ Defaults are in `src/config/soil-ranges.ts` and can be overridden at Admin → R
    SMS_PROVIDER=console
    SHOW_DEV_OTP=1        # demo only: shows login codes on screen until real SMS is set up
    SEED_DEMO_DATA=1      # optional: loads demo labs/farmers into an EMPTY database on first start
+   SEED_CATALOG=1        # optional: adds the 3 ready-made labs, 4 test types and 4 weeks of slots; never deletes or changes data
    ```
 4. **Domains**: add your domain, container port `3000`, HTTPS on. HTTPS is required: login cookies are `Secure` in production.
 5. **Reminders**: add a Dokploy *Schedule* (or any cron) that runs daily at 18:00 IST:
    `curl -fsS -H "Authorization: Bearer $CRON_SECRET" https://your-domain.example/api/cron/reminders`
+
+`SEED_CATALOG=1` is safe on a live database: labs (by code) and test types (by name) that already exist are left as they are, and existing slots are never touched. Left on, it also keeps the slot calendar filled 4 weeks ahead after each restart (`CATALOG_SLOT_DAYS` changes the window). Locally: `npm run db:catalog`.
 
 The container creates/updates database tables on every start (`prisma db push`; set `SKIP_DB_PUSH=1` to turn this off).
 

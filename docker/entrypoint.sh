@@ -40,6 +40,13 @@ if [ "${SEED_DEMO_DATA:-0}" = "1" ]; then
   fi
 fi
 
+# Ready-made labs, test types and upcoming slots. Never deletes or changes existing data, so it is safe
+# on a live database; running it on every start also keeps the slot calendar filled 4 weeks ahead.
+if [ "${SEED_CATALOG:-0}" = "1" ]; then
+  echo "Adding ready-made labs, test types and slots (existing data is kept)…"
+  node node_modules/tsx/dist/cli.mjs prisma/seed-catalog.ts || echo "WARNING: catalogue setup failed; starting anyway." >&2
+fi
+
 echo "Starting MittiCheck on port ${PORT:-3000}"
 # Always listen on all interfaces: Docker overwrites $HOSTNAME with the container ID, which would make
 # Next.js bind only to that name and leave the proxy (Traefik/Dokploy) unable to connect ("Bad Gateway").
