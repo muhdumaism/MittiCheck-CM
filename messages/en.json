@@ -828,7 +828,8 @@
       "startDate": "Start date",
       "weeks": "Weeks",
       "createSlots": "Create slots",
-      "created": "{created} slots created, {skipped} already existed"
+      "created": "{created} slots created, {skipped} already existed",
+      "noLabsBody": "Add the ready-made labs, tests and slots in one click, or add labs under Labs."
     },
     "farmers": {
       "title": "Farmers",
@@ -963,6 +964,24 @@
       },
       "preferences": "Your preferences",
       "saved": "Settings saved"
+    },
+    "catalogue": {
+      "button": "Add ready-made labs, tests and slots",
+      "added": "Added {labs} labs, {testTypes} test types and {slots} slots. Nothing existing was changed.",
+      "nothingNew": "Everything is already set up. Nothing new to add."
+    },
+    "directory": {
+      "button": "Add from India lab directory",
+      "title": "India lab directory",
+      "description": "{count} real soil testing labs. Add one to make it bookable on MittiCheck; then create its slots.",
+      "search": "Search by lab name, district or state",
+      "state": "State",
+      "anyState": "All states",
+      "results": "{count, plural, one {# lab} other {# labs}}",
+      "add": "Add",
+      "added": "Added as {code}. Create its time slots under Slots.",
+      "onApp": "Added",
+      "narrow": "Showing the first 60. Search or pick a state to narrow the list."
     }
   },
   "errors": {

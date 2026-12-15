@@ -6,6 +6,7 @@ import { addDays, istDate, isValidDate, weekStart } from "@/lib/time";
 import { EmptyState, PageHeader } from "@/components/ui/states";
 import { Building2 } from "lucide-react";
 import { SlotsCalendar } from "./slots-calendar";
+import { CatalogueButton } from "@/components/admin/catalogue-button";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("admin.nav");
@@ -18,7 +19,7 @@ export default async function SlotsPage({ searchParams }: { searchParams: Promis
   const t = await getTranslations("admin.slots");
   const scope = await getLabScope(user);
   const labs = await prisma.lab.findMany({ where: scope ? { id: scope } : {}, orderBy: { name: "asc" }, select: { id: true, name: true, openTime: true, closeTime: true } });
-  if (labs.length === 0) return <EmptyState icon={Building2} title={t("noLabs")} />;
+  if (labs.length === 0) return <EmptyState icon={Building2} title={t("noLabs")} body={t("noLabsBody")} action={user.role === "ADMIN" ? <CatalogueButton variant="primary" /> : undefined} />;
   const labId = scope ?? (labs.some((l) => l.id === sp.lab) ? sp.lab! : labs[0].id);
   const week = weekStart(sp.week && isValidDate(sp.week) ? sp.week : istDate());
   const slots = await prisma.slot.findMany({

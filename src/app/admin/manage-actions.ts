@@ -15,8 +15,21 @@ import { SMS_TEMPLATE_KEYS } from "@/config/sms";
 import { getTranslator } from "@/i18n/translator";
 import { sendSmsSafe } from "@/lib/sms";
 import { appUrl } from "@/lib/qr";
+import { addCatalogue, type CatalogueResult } from "@/lib/catalogue";
 
 // ---------- Labs (admin) ----------
+
+/** Admin: add the ready-made labs, test types and 4 weeks of slots. Never deletes or changes existing data. */
+export async function addCatalogueAction(): Promise<ActionResult<CatalogueResult>> {
+  return runAction(async () => {
+    const user = await requireUser(["ADMIN"]);
+    const result = await addCatalogue(prisma);
+    await audit(user.id, "catalogue.add", "Lab", "catalogue", { ...result });
+    revalidatePath("/admin", "layout");
+    revalidatePath("/");
+    return result;
+  });
+}
 
 export async function saveLabAction(input: z.input<typeof labSchema>, id?: string): Promise<ActionResult<{ id: string }>> {
   return runAction(async () => {
