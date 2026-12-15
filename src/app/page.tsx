@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import { ArrowRight, CalendarCheck, MapPin, Phone, PiggyBank, QrCode, Shovel, Smartphone, Sprout, TrendingUp } from "lucide-react";
+import { ArrowRight, CalendarCheck, PiggyBank, QrCode, Shovel, Smartphone, Sprout, TrendingUp } from "lucide-react";
 import { prisma } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth/session";
 import { getLanguageNames } from "@/i18n/language-names";
@@ -60,16 +60,16 @@ export default async function LandingPage() {
       </a>
 
       {/* Hero: the headline sits in the sky; the field below grows a crop wherever you hover. */}
-      <section className="relative isolate min-h-[780px] overflow-hidden sm:min-h-[760px] lg:min-h-[min(880px,100svh)]">
+      <section className="hero-photo relative isolate min-h-[760px] overflow-hidden bg-[#3b2a1c] sm:min-h-[740px] lg:min-h-[min(860px,100svh)]">
         <CropField />
         <div className="pointer-events-none relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
           <header className="pointer-events-auto flex items-center gap-3 py-2">
-            <Brand label={t("meta.appName")} />
+            <Brand label={t("meta.appName")} className="text-white" />
             <nav aria-label="MittiCheck" className="hidden md:block">
               <ul className="flex items-center gap-1">
                 {navLinks.map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} className="inline-flex h-10 items-center rounded-[8px] px-3 text-sm font-semibold text-ink-2 hover:bg-surface/60 hover:text-ink">
+                    <Link href={l.href} className="inline-flex h-10 items-center rounded-[8px] px-3 text-sm font-semibold text-white/85 hover:bg-white/15 hover:text-white">
                       {l.label}
                     </Link>
                   </li>
@@ -85,10 +85,10 @@ export default async function LandingPage() {
           </header>
 
           <div id="main" className="max-w-2xl pb-6 pt-6 sm:pt-12">
-            <h1 className="rise text-[2.1rem] font-bold leading-[1.06] text-ink sm:text-5xl lg:text-[3.25rem]">
+            <h1 className="rise text-[2.1rem] font-bold leading-[1.06] text-white [text-shadow:0_2px_18px_rgb(0_0_0/.35)] sm:text-5xl lg:text-[3.25rem]">
               {t.rich("landing.title", { hl: (chunks) => <span className="hl">{chunks}</span> })}
             </h1>
-            <p className="rise mt-4 max-w-xl text-base text-ink-2 sm:text-lg" style={{ ["--d" as string]: 1 }}>
+            <p className="rise mt-4 max-w-xl text-base text-white/90 [text-shadow:0_1px_12px_rgb(0_0_0/.4)] sm:text-lg" style={{ ["--d" as string]: 1 }}>
               {t("landing.lead")}
             </p>
             <div className="rise pointer-events-auto mt-6 flex flex-wrap gap-3" style={{ ["--d" as string]: 2 }}>
@@ -141,99 +141,110 @@ export default async function LandingPage() {
           </ol>
         </section>
 
-        {/* Why test */}
-        <section aria-labelledby="why" className="reveal border-y border-border bg-primary-tint/60">
-          <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-            <h2 id="why" className="text-2xl font-bold text-ink sm:text-3xl">
-              {t("landing.why.title")}
-            </h2>
-            <p className="mt-2 max-w-2xl text-ink-2">{t("landing.why.lead")}</p>
-            <ul className="mt-8 grid gap-4 md:grid-cols-3">
+        {/* Why test: a quiet two-column passage, no tiles. */}
+        <section aria-labelledby="why" className="reveal border-y border-border bg-primary-tint/50">
+          <div className="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+            <div>
+              <h2 id="why" className="text-2xl font-bold leading-tight text-ink sm:text-[2.25rem]">
+                {t("landing.why.title")}
+              </h2>
+              <p className="mt-4 max-w-md text-lg text-ink-2">{t("landing.why.lead")}</p>
+            </div>
+            <ul className="flex flex-col gap-8">
               {why.map(({ key, icon: Icon }) => (
-                <li key={key} className="rounded-[16px] border border-border bg-surface p-5">
-                  <Icon className="size-7 text-primary-ink" aria-hidden />
-                  <h3 className="mt-3 text-lg font-semibold text-ink">{t(`landing.why.items.${key}.title`)}</h3>
-                  <p className="mt-1 text-ink-2">{t(`landing.why.items.${key}.body`)}</p>
+                <li key={key} className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4">
+                  <Icon className="mt-1 size-6 text-primary-ink" aria-hidden />
+                  <div>
+                    <h3 className="text-lg font-semibold text-ink">{t(`landing.why.items.${key}.title`)}</h3>
+                    <p className="mt-1 max-w-[60ch] text-ink-2">{t(`landing.why.items.${key}.body`)}</p>
+                  </div>
                 </li>
               ))}
             </ul>
           </div>
         </section>
 
-        {/* Labs */}
-        <section aria-labelledby="labs" className="reveal mx-auto max-w-6xl px-4 py-14 sm:px-6">
+        {/* Labs: open columns led by the next free slot, the thing a farmer actually needs to know. */}
+        <section aria-labelledby="labs" className="reveal mx-auto max-w-6xl px-4 py-16 sm:px-6">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <h2 id="labs" className="text-2xl font-bold text-ink sm:text-3xl">
+              <h2 id="labs" className="text-2xl font-bold text-ink sm:text-[2.25rem]">
                 {t("landing.labsTitle")}
               </h2>
               <p className="mt-2 max-w-2xl text-ink-2">{t("landing.labsLead")}</p>
             </div>
             <Link href="/labs" className="inline-flex min-h-11 items-center gap-1 font-semibold text-primary-ink underline-offset-4 hover:underline">
-              {t("datasets.nav.labs")} <ArrowRight className="size-4" aria-hidden />
+              {t("datasets.nav.labs")}
             </Link>
           </div>
-          <ul className="mt-8 grid gap-4 md:grid-cols-3">
+          <ul className="mt-10 grid gap-y-10 md:grid-cols-3 md:gap-y-0">
             {labs.map((lab, i) => {
               const slot = nextFree[i];
               return (
-                <li key={lab.id} className="flex flex-col gap-3 rounded-[16px] border border-border bg-surface p-5">
-                  <h3 className="text-base font-semibold leading-snug text-ink">{lab.name}</h3>
-                  <p className="flex items-start gap-1.5 text-sm text-ink-2">
-                    <MapPin className="mt-0.5 size-4 shrink-0" aria-hidden />
-                    {lab.address}
-                  </p>
-                  {lab.phone && (
-                    <p className="flex items-center gap-1.5 text-sm text-ink-2">
-                      <Phone className="size-4 shrink-0" aria-hidden />
-                      <a className="tnum inline-flex min-h-11 items-center underline-offset-4 hover:underline" href={`tel:${lab.phone}`}>
-                        {lab.phone}
-                      </a>
-                    </p>
-                  )}
-                  <p className="text-sm text-ink-2">{t("landing.labHours", { open: formatTime(lab.openTime, locale), close: formatTime(lab.closeTime, locale) })}</p>
-                  <p className={cn("mt-auto inline-flex items-center gap-2 self-start rounded-full px-3 py-1.5 text-sm font-semibold", slot ? "bg-ok-bg text-ok" : "bg-sunken text-ink-2")}>
-                    {slot && (
-                      <span className="relative inline-flex size-2.5" aria-hidden>
-                        <span className="ping absolute inset-0 rounded-full bg-ok" />
-                        <span className="relative size-2.5 rounded-full bg-ok" />
+                <li key={lab.id} className="flex flex-col gap-1.5 border-t border-border-strong pt-5 md:border-l md:border-t-0 md:px-6 md:pt-0 md:first:border-l-0 md:first:pl-0">
+                  {slot ? (
+                    <p>
+                      <span className="tnum block text-2xl font-bold leading-tight text-primary-ink sm:text-[1.75rem]">
+                        {formatDate(slot.date, locale, { weekday: "short", day: "numeric", month: "short" })}, {formatTime(slot.startTime, locale)}
                       </span>
-                    )}
-                    {slot ? t("landing.nextFree", { date: `${formatDate(slot.date, locale, { weekday: "short", day: "numeric", month: "short" })}, ${formatTime(slot.startTime, locale)}` }) : t("landing.noFreeSlot")}
-                  </p>
+                      <span className="text-sm text-ink-2">{t("landing.nextFreeLabel")}</span>
+                    </p>
+                  ) : (
+                    <p className="text-lg font-semibold text-ink-2">{t("landing.noFreeSlot")}</p>
+                  )}
+                  <h3 className="mt-4 text-base font-semibold leading-snug text-ink">{lab.name}</h3>
+                  <p className="text-sm text-ink-2">{lab.address}</p>
+                  <p className="text-sm text-ink-2">{t("landing.labHours", { open: formatTime(lab.openTime, locale), close: formatTime(lab.closeTime, locale) })}</p>
+                  {lab.phone && (
+                    <a className="tnum inline-flex min-h-11 items-center self-start text-sm font-semibold text-primary-ink underline-offset-4 hover:underline" href={`tel:${lab.phone}`}>
+                      {lab.phone}
+                    </a>
+                  )}
                 </li>
               );
             })}
           </ul>
         </section>
 
-        {/* Prices */}
-        <section aria-labelledby="prices" className="reveal border-y border-border bg-surface">
-          <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
-            <h2 id="prices" className="text-2xl font-bold text-ink sm:text-3xl">
+        {/* Prices as a soil profile: each test is a layer, thicker the more it measures; the fullest test sits deepest. */}
+        <section aria-labelledby="prices" className="reveal border-t border-border bg-surface">
+          <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+            <h2 id="prices" className="text-2xl font-bold text-ink sm:text-[2.25rem]">
               {t("landing.pricesTitle")}
             </h2>
             <p className="mt-2 max-w-2xl text-ink-2">{t("landing.pricesLead")}</p>
-            <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {tests.map((tt) => {
-                const params = tt.parameters as string[];
-                const best = tt.id === fullest?.id;
-                return (
-                  <li key={tt.id} className={cn("relative flex flex-col gap-3 rounded-[16px] border bg-bg p-5", best ? "border-primary shadow-[0_18px_40px_-24px_var(--primary)]" : "border-border")}>
-                    {best && <span className="absolute -top-3 left-5 rounded-full bg-accent px-2.5 py-1 text-xs font-bold text-white">{t("landing.popular")}</span>}
-                    <h3 className="text-base font-semibold leading-snug text-ink">{locale === "hi" ? tt.nameHi : tt.name}</h3>
-                    <p className="tnum text-3xl font-bold text-ink">{formatINR(tt.price, locale)}</p>
-                    <p className="text-sm text-ink-2">
-                      {t("landing.turnaround", { count: tt.turnaroundDays })} · {t("landing.parameters", { count: params.length })}
-                    </p>
-                    <p className="text-xs text-ink-2">{params.map((p) => t(`params.short.${p}`)).join(", ")}</p>
-                    <Link href={bookHref} className={cn(buttonVariants({ variant: best ? "primary" : "secondary" }), "mt-auto")}>
-                      {t("landing.bookThis")}
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
+            <ol className="soil-profile mt-10 overflow-hidden rounded-[22px]">
+              {[...tests]
+                .sort((a, b) => paramCount(a) - paramCount(b) || a.price - b.price)
+                .map((tt, i) => {
+                  const params = tt.parameters as string[];
+                  const best = tt.id === fullest?.id;
+                  return (
+                    <li
+                      key={tt.id}
+                      className={cn("soil-layer grid items-center gap-x-6 gap-y-3 px-5 sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:px-8", `soil-layer-${Math.min(i, 3)}`)}
+                      style={{ paddingBlock: `${14 + params.length * 2}px` }}
+                    >
+                      <div>
+                        <h3 className="text-lg font-semibold leading-snug">
+                          {locale === "hi" ? tt.nameHi : tt.name}
+                          {best && <span className="ml-2 align-middle text-sm font-semibold opacity-90">({t("landing.popular")})</span>}
+                        </h3>
+                        <p className="mt-1 text-sm opacity-85">
+                          {t("landing.parameters", { count: params.length })}: {params.map((p) => t(`params.short.${p}`)).join(", ")}
+                        </p>
+                      </div>
+                      <p className="text-sm opacity-90">
+                        <span className="tnum text-3xl font-bold">{formatINR(tt.price, locale)}</span>
+                        <span className="block">{t("landing.turnaround", { count: tt.turnaroundDays })}</span>
+                      </p>
+                      <Link href={bookHref} className="soil-book inline-flex min-h-11 items-center justify-center justify-self-start rounded-full px-5 text-sm font-semibold sm:justify-self-end">
+                        {t("landing.bookThis")}
+                      </Link>
+                    </li>
+                  );
+                })}
+            </ol>
           </div>
         </section>
 

@@ -244,35 +244,36 @@ h1, h2, h3, h4 {
 }
 :lang(hi) .hl { white-space: normal; }
 
-/* Hero crop field: colours for day and night, and the "grow on hover" effect. */
-.cropfield {
-  --cf-sky1: #8fd0f2; --cf-sky2: #e6f4fb; --cf-sun: #ffd75a; --cf-hill: #a3c977; --cf-trees: #4f8236;
-  --cf-grass: #7aa84a; --cf-soil: #8a5a35; --cf-soil2: #9c6a40; --cf-furrow: #6b4325; --cf-water: #74b4c3; --cf-water2: #b0dbe3;
-  --cf-stem: #3f7d2a; --cf-leaf: #4f9a33; --cf-leaf2: #2f6d22; --cf-gold: #e2b041; --cf-yellow: #f2c12e;
-  --cf-white: #fbfaf6; --cf-red: #d9412b; --cf-wood: #6e4526; --cf-ring: #fffbe8;
-}
-[data-theme="dark"] .cropfield {
-  --cf-sky1: #0c1730; --cf-sky2: #2a3a5c; --cf-sun: #efe9cf; --cf-hill: #213619; --cf-trees: #182a13;
-  --cf-grass: #1e3216; --cf-soil: #4a3020; --cf-soil2: #573a27; --cf-furrow: #2e1d13; --cf-water: #2c4f5c; --cf-water2: #3d6878;
-  --cf-stem: #5e9a45; --cf-leaf: #6aae4c; --cf-leaf2: #3f7d2f; --cf-gold: #d4a640; --cf-yellow: #e9c43a;
-  --cf-white: #f3f1ea; --cf-red: #e2553c; --cf-wood: #7a4f2c; --cf-ring: #f3e9c8;
-}
-.cf-strip { cursor: pointer; outline: none; }
-.cf-edge { fill: none; stroke: transparent; stroke-width: 3; }
-.cf-strip.is-on .cf-edge, .cf-strip:focus-visible .cf-edge { stroke: var(--cf-ring); }
-.cf-crop {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
-  transform: scale(0.02);
-  opacity: 0;
-  transition: transform 520ms var(--ease-out), opacity 260ms ease-out;
-}
-.cf-strip.is-on .cf-crop { transform: none; opacity: 1; }
-.cf-tag rect, .cf-tag path { fill: var(--surface); }
-.cf-tag-name { font-size: 22px; font-weight: 700; fill: var(--ink); }
-.cf-tag-ph { font-size: 15px; font-weight: 600; fill: var(--primary-ink); }
+/* Tests and prices as a soil profile: topsoil to subsoil, each layer readable (text contrast ≥ 4.5:1). */
+.soil-layer { position: relative; }
+.soil-layer + .soil-layer { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1); }
+.soil-layer-0 { background: #5b3d26; color: #fbf3e8; }
+.soil-layer-1 { background: #7a5233; color: #fbf3e8; }
+.soil-layer-2 { background: #8f6139; color: #fff8ef; }
+.soil-layer-3 { background: #c19866; color: #2a1a0e; }
+.soil-book { background: #fbf3e8; color: #3b2615; transition: background-color 150ms ease-out; }
+.soil-book:hover { background: #ffffff; }
+.soil-layer-3 .soil-book { background: #3b2615; color: #fbf3e8; }
+.soil-layer-3 .soil-book:hover { background: #2a1a0e; }
+.soil-book:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+[data-theme="dark"] .soil-layer-0 { background: #3d2817; }
+[data-theme="dark"] .soil-layer-1 { background: #54381f; }
+[data-theme="dark"] .soil-layer-2 { background: #6f4a2c; }
+[data-theme="dark"] .soil-layer-3 { background: #a8814f; color: #1a1009; }
+
+/* Photo hero: ploughed field; each strip reveals its crop photo rising out of the soil. */
+.pf-img { object-fit: cover; object-position: 50% 62%; }
+.pf-shade { background: linear-gradient(to bottom, rgb(12 16 9 / 0.78) 0%, rgb(12 16 9 / 0.45) 30%, rgb(12 16 9 / 0) 54%); pointer-events: none; }
+.pf-strip { cursor: pointer; outline: none; background: transparent; border: 0; padding: 0; }
+.pf-strip + .pf-strip { box-shadow: inset 1px 0 0 rgb(255 255 255 / 0.22); }
+.pf-strip::after { content: ""; position: absolute; inset: 0; pointer-events: none; transition: box-shadow 200ms ease-out; }
+.pf-strip.is-on::after, .pf-strip:focus-visible::after { box-shadow: inset 0 0 0 3px rgb(255 248 224 / 0.95); }
+.pf-crop { clip-path: inset(100% 0 0 0); transition: clip-path 650ms var(--ease-out); }
+.pf-strip.is-on .pf-crop { clip-path: inset(0 0 0 0); }
+.hero-photo { color: #fffdf6; }
+.hero-photo .hl { color: #bfe6a8; }
 @media (prefers-reduced-motion: reduce) {
-  .cf-crop { transition: none; }
+  .pf-crop { transition: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

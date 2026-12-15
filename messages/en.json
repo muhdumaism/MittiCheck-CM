@@ -83,7 +83,6 @@
     },
     "labsTitle": "Labs on MittiCheck",
     "labHours": "Open {open}–{close}, Monday to Saturday",
-    "nextFree": "Next free slot: {date}",
     "noFreeSlot": "No free slots in the next 3 weeks",
     "pricesTitle": "Tests and prices",
     "turnaround": "Report in {count, plural, one {# day} other {# days}}",
@@ -133,7 +132,8 @@
       "hintTouch": "Tap a strip of the field to see its crop",
       "likes": "Likes soil pH {min}–{max}",
       "detail": "{crop} grows best at pH {min}–{max}. A soil test tells you if your field fits."
-    }
+    },
+    "nextFreeLabel": "next free slot"
   },
   "login": {
     "title": "Log in",
