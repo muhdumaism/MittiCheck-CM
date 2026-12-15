@@ -126,7 +126,26 @@
       "title": "Your next crop starts with your soil",
       "body": "It takes about two minutes to book. Bring your sample, and your report comes to your phone."
     },
-    "nextFreeLabel": "next free slot"
+    "nextFreeLabel": "next free slot",
+    "points": {
+      "labs": "Government soil labs",
+      "phone": "Report on your phone",
+      "language": "In Hindi and English"
+    },
+    "sample": {
+      "title": "Soil Health report",
+      "label": "Example report",
+      "ready": "Ready",
+      "ph": "pH",
+      "n": "Nitrogen",
+      "p": "Phosphorus",
+      "k": "Potassium",
+      "normal": "Normal",
+      "low": "Low",
+      "medium": "Medium",
+      "high": "High",
+      "advice": "For wheat: add 50 kg urea per acre at sowing. Skip extra potash this season."
+    }
   },
   "login": {
     "title": "Log in",

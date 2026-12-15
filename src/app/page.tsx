@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getLocale, getTranslations } from "next-intl/server";
-import { ArrowRight, CalendarCheck, PiggyBank, QrCode, Shovel, Smartphone, Sprout, TrendingUp } from "lucide-react";
+import { ArrowRight, BadgeCheck, CalendarCheck, PiggyBank, QrCode, Shovel, Smartphone, Sprout, TrendingUp } from "lucide-react";
 import { prisma } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth/session";
 import { getLanguageNames } from "@/i18n/language-names";
@@ -12,6 +12,14 @@ import { Input } from "@/components/ui/input";
 import { cn, formatDate, formatINR, formatTime } from "@/lib/utils";
 
 export const dynamic = "force-dynamic";
+
+/** The example report in the hero (illustrative values, labelled as an example). */
+const SAMPLE = [
+  { key: "ph", level: "normal", fill: 62, color: "#b9ee88" },
+  { key: "n", level: "low", fill: 24, color: "#ffb36b" },
+  { key: "p", level: "medium", fill: 52, color: "#ffe08a" },
+  { key: "k", level: "high", fill: 84, color: "#8fe3c0" },
+] as const;
 
 export default async function LandingPage() {
   const [t, locale, user, names] = await Promise.all([getTranslations(), getLocale(), getCurrentUser(), getLanguageNames()]);
@@ -59,17 +67,17 @@ export default async function LandingPage() {
         {t("common.skipToContent")}
       </a>
 
-      {/* Hero: the headline sits in the sky; the field below grows a crop wherever you hover. */}
-      <section className="hero-photo relative isolate min-h-[760px] overflow-hidden bg-[#3b2a1c] sm:min-h-[740px] lg:min-h-[min(860px,100svh)]">
+      {/* Hero: ploughed field at sunrise, deep green behind the words, an example report on the right. */}
+      <section className="hero-photo relative isolate overflow-hidden bg-[#0f2a18]">
         <CropField />
-        <div className="pointer-events-none relative z-10 mx-auto max-w-6xl px-4 sm:px-6">
-          <header className="pointer-events-auto flex items-center gap-3 py-2">
+        <div className="relative z-10 mx-auto flex min-h-[720px] max-w-6xl flex-col px-4 sm:px-6 lg:min-h-[min(820px,100svh)]">
+          <header className="flex items-center gap-3 py-2">
             <Brand label={t("meta.appName")} className="text-white" />
             <nav aria-label="MittiCheck" className="hidden md:block">
               <ul className="flex items-center gap-1">
                 {navLinks.map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} className="inline-flex h-10 items-center rounded-[8px] px-3 text-sm font-semibold text-white/85 hover:bg-white/15 hover:text-white">
+                    <Link href={l.href} className="inline-flex h-10 items-center rounded-[8px] px-3 text-sm font-semibold text-white/80 transition-colors hover:bg-white/10 hover:text-white">
                       {l.label}
                     </Link>
                   </li>
@@ -78,46 +86,85 @@ export default async function LandingPage() {
             </nav>
             <div className="ml-auto flex items-center gap-2">
               <LanguageSwitcher names={names} compact />
-              <Link href={home ?? "/login"} className={cn(buttonVariants({ variant: "secondary", size: "sm" }), "hidden sm:inline-flex")}>
+              <Link href={home ?? "/login"} className="hidden h-10 items-center rounded-[8px] border border-white/30 bg-white/10 px-4 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/20 sm:inline-flex">
                 {home ? t("landing.openApp") : t("landing.ctaSecondary")}
               </Link>
             </div>
           </header>
 
-          <div id="main" className="max-w-2xl pb-6 pt-6 sm:pt-12">
-            <h1 className="rise text-[2.1rem] font-bold leading-[1.06] text-white [text-shadow:0_2px_18px_rgb(0_0_0/.35)] sm:text-5xl lg:text-[3.25rem]">
-              {t.rich("landing.title", { hl: (chunks) => <span className="hl">{chunks}</span> })}
-            </h1>
-            <p className="rise mt-4 max-w-xl text-base text-white/90 [text-shadow:0_1px_12px_rgb(0_0_0/.4)] sm:text-lg" style={{ ["--d" as string]: 1 }}>
-              {t("landing.lead")}
-            </p>
-            <div className="rise pointer-events-auto mt-6 flex flex-wrap gap-3" style={{ ["--d" as string]: 2 }}>
-              <Link href={bookHref} className={buttonVariants({ size: "lg" })}>
-                {t("landing.cta")} <ArrowRight aria-hidden />
-              </Link>
-              <Link href={home ?? "/login"} className={cn(buttonVariants({ variant: "secondary", size: "lg" }), "sm:hidden")}>
-                {home ? t("landing.openApp") : t("landing.ctaSecondary")}
-              </Link>
+          <div id="main" className="grid flex-1 items-center gap-10 py-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:py-6">
+            <div>
+              <h1 className="rise max-w-[15ch] text-[2.35rem] font-extrabold leading-[1.04] tracking-[-0.025em] text-white sm:text-6xl lg:text-[4rem] [:lang(hi)_&]:max-w-[18ch] [:lang(hi)_&]:leading-[1.2]">
+                {t.rich("landing.title", { hl: (chunks) => <span className="hl">{chunks}</span> })}
+              </h1>
+              <p className="rise mt-5 max-w-[34rem] text-base leading-relaxed text-white/85 sm:text-lg" style={{ ["--d" as string]: 1 }}>
+                {t("landing.lead")}
+              </p>
+              <div className="rise mt-8 flex flex-wrap items-center gap-3" style={{ ["--d" as string]: 2 }}>
+                <Link href={bookHref} className="hero-cta inline-flex h-13 items-center gap-2 rounded-[10px] px-6 text-base font-bold">
+                  {t("landing.cta")} <ArrowRight className="size-5" aria-hidden />
+                </Link>
+                <a href="#verify" className="inline-flex h-13 items-center gap-2 rounded-[10px] border border-white/35 px-5 text-base font-semibold text-white transition-colors hover:bg-white/10">
+                  <QrCode className="size-5" aria-hidden /> {t("landing.verifyCta")}
+                </a>
+              </div>
+              <ul className="rise mt-7 flex flex-wrap gap-x-5 gap-y-2 text-sm text-white/80" style={{ ["--d" as string]: 3 }}>
+                {(["labs", "phone", "language"] as const).map((k) => (
+                  <li key={k} className="inline-flex items-center gap-1.5">
+                    <BadgeCheck className="size-4 text-[#b9ee88]" aria-hidden /> {t(`landing.points.${k}`)}
+                  </li>
+                ))}
+              </ul>
             </div>
+
+            {/* An example of what the farmer receives. */}
+            <figure className="rise glass hidden max-w-sm justify-self-end rounded-[18px] p-5 text-white md:block" style={{ ["--d" as string]: 3 }} aria-label={t("landing.sample.label")}>
+              <div className="flex items-center justify-between gap-3">
+                <figcaption>
+                  <span className="block text-base font-bold">{t("landing.sample.title")}</span>
+                  <span className="text-xs text-white/70">{t("landing.sample.label")}</span>
+                </figcaption>
+                <span className="rounded-full bg-[#0c2a17]/70 px-2.5 py-1 text-xs font-semibold text-[#d6f7b4]">{t("landing.sample.ready")}</span>
+              </div>
+              <dl className="mt-4 flex flex-col gap-2.5">
+                {SAMPLE.map((r) => (
+                  <div key={r.key} className="flex flex-col gap-1">
+                    <div className="flex items-baseline justify-between text-sm">
+                      <dt className="text-white/85">{t(`landing.sample.${r.key}`)}</dt>
+                      <dd className="font-semibold" style={{ color: r.color }}>
+                        {t(`landing.sample.${r.level}`)}
+                      </dd>
+                    </div>
+                    <div className="h-1.5 overflow-hidden rounded-full bg-white/15" aria-hidden>
+                      <div className="h-full rounded-full" style={{ width: `${r.fill}%`, background: r.color }} />
+                    </div>
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-4 flex gap-2 rounded-[12px] bg-black/25 p-3 text-sm leading-snug text-white/90">
+                <Sprout className="mt-0.5 size-4 shrink-0 text-[#b9ee88]" aria-hidden />
+                {t("landing.sample.advice")}
+              </p>
+            </figure>
           </div>
+
+          {/* Live figures from the database, on a frosted strip along the bottom of the photo. */}
+          {stats.length > 0 && (
+            <section aria-label={t("landing.trust")} className="pb-6">
+              <ul className="glass grid grid-cols-2 overflow-hidden rounded-[16px] sm:grid-cols-4">
+                {stats.map((s, i) => (
+                  <li key={s.label} className={cn("flex flex-col px-4 py-4 sm:px-6", i > 0 && "sm:border-l sm:border-white/15", i % 2 === 1 && "border-l border-white/15", i > 1 && "border-t border-white/15 sm:border-t-0")}>
+                    <span className="tnum bg-gradient-to-r from-[#d6f7b4] to-[#ffd08a] bg-clip-text text-2xl font-extrabold text-transparent sm:text-3xl">{s.value}</span>
+                    <span className="text-sm text-white/80">{s.label}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
         </div>
       </section>
 
       <main>
-        {/* Live figures from the database. */}
-        {stats.length > 0 && (
-          <section aria-label={t("landing.trust")} className="border-b border-border bg-surface">
-            <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-px bg-border px-0 sm:grid-cols-4">
-              {stats.map((s) => (
-                <li key={s.label} className="flex flex-col bg-surface px-4 py-5 sm:px-6">
-                  <span className="tnum text-2xl font-bold text-primary-ink sm:text-3xl">{s.value}</span>
-                  <span className="text-sm text-ink-2">{s.label}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="mx-auto max-w-6xl px-4 pb-4 text-xs text-ink-3 sm:px-6">{t("landing.trust")}</p>
-          </section>
-        )}
 
         {/* How it works */}
         <section aria-labelledby="how" className="reveal mx-auto max-w-6xl px-4 py-14 sm:px-6">

@@ -9,7 +9,7 @@ await sharp(svg, { density: 600 }).resize(192, 192).png().toFile(`${out}/icon-19
 await sharp(svg, { density: 1200 }).resize(512, 512).png().toFile(`${out}/icon-512.png`);
 // Maskable: art inside the 80% safe zone on a solid background.
 const inner = await sharp(svg, { density: 1200 }).resize(400, 400).png().toBuffer();
-await sharp({ create: { width: 512, height: 512, channels: 4, background: "#2F5D3A" } })
+await sharp({ create: { width: 512, height: 512, channels: 4, background: "#1f5f37" } })
   .composite([{ input: inner, gravity: "center" }])
   .png()
   .toFile(`${out}/icon-maskable-512.png`);
