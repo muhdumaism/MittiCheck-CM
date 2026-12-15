@@ -261,20 +261,12 @@ h1, h2, h3, h4 {
 [data-theme="dark"] .soil-layer-2 { background: #6f4a2c; }
 [data-theme="dark"] .soil-layer-3 { background: #a8814f; color: #1a1009; }
 
-/* Photo hero: ploughed field; each strip reveals its crop photo rising out of the soil. */
+/* Photo hero: ploughed-field background with a shade behind the headline. */
 .pf-img { object-fit: cover; object-position: 50% 62%; }
 .pf-shade { background: linear-gradient(to bottom, rgb(12 16 9 / 0.78) 0%, rgb(12 16 9 / 0.45) 30%, rgb(12 16 9 / 0) 54%); pointer-events: none; }
-.pf-strip { cursor: pointer; outline: none; background: transparent; border: 0; padding: 0; }
-.pf-strip + .pf-strip { box-shadow: inset 1px 0 0 rgb(255 255 255 / 0.22); }
-.pf-strip::after { content: ""; position: absolute; inset: 0; pointer-events: none; transition: box-shadow 200ms ease-out; }
-.pf-strip.is-on::after, .pf-strip:focus-visible::after { box-shadow: inset 0 0 0 3px rgb(255 248 224 / 0.95); }
-.pf-crop { clip-path: inset(100% 0 0 0); transition: clip-path 650ms var(--ease-out); }
-.pf-strip.is-on .pf-crop { clip-path: inset(0 0 0 0); }
 .hero-photo { color: #fffdf6; }
 .hero-photo .hl { color: #bfe6a8; }
-@media (prefers-reduced-motion: reduce) {
-  .pf-crop { transition: none; }
-}
+
 
 @media (prefers-reduced-motion: reduce) {
   .reveal { animation: none !important; }

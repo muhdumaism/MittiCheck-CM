@@ -126,13 +126,6 @@
       "title": "Your next crop starts with your soil",
       "body": "It takes about two minutes to book. Bring your sample, and your report comes to your phone."
     },
-    "field": {
-      "label": "A farm field. Each strip of land is a different crop: choose one to see it grow and the soil it likes.",
-      "hint": "Move over the field to see each crop",
-      "hintTouch": "Tap a strip of the field to see its crop",
-      "likes": "Likes soil pH {min}–{max}",
-      "detail": "{crop} grows best at pH {min}–{max}. A soil test tells you if your field fits."
-    },
     "nextFreeLabel": "next free slot"
   },
   "login": {
