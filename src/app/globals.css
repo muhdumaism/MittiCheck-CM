@@ -178,7 +178,105 @@ h1, h2, h3, h4 {
 .anim-sheet { animation: mc-sheet-in 200ms var(--ease-out) both; }
 .anim-overlay { animation: mc-overlay-in 150ms ease-out both; }
 
+/* ---------- Landing page ---------- */
+/* Hero entrance: children rise in one after another. */
+@keyframes mc-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.rise { animation: mc-rise 600ms var(--ease-out) both; animation-delay: calc(var(--d, 0) * 90ms); }
+
+/* Report mock: nutrient bars fill from the left. */
+@keyframes mc-fill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.bar-fill { transform-origin: left; animation: mc-fill 900ms var(--ease-out) both; animation-delay: calc(400ms + var(--d, 0) * 120ms); }
+
+/* Gentle bob for the floating chips. */
+@keyframes mc-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.float { animation: mc-float 5s ease-in-out infinite; animation-delay: var(--delay, 0s); }
+
+/* Live "slot available" dot. */
+@keyframes mc-ping {
+  75%, 100% { transform: scale(2.2); opacity: 0; }
+}
+.ping { animation: mc-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite; }
+
+/* Sections fade up as they scroll into view (browsers without scroll timelines just show them). */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: mc-rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+}
+
+/* Faint dotted "field" texture behind the hero. */
+.field-dots {
+  background-image: radial-gradient(color-mix(in srgb, var(--ink) 9%, transparent) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 70% 60% at 30% 40%, #000 30%, transparent 75%);
+}
+
+/* Hand-drawn underline under the highlighted words of the headline. */
+.hl {
+  position: relative;
+  isolation: isolate;
+  white-space: nowrap;
+  color: var(--primary-ink);
+}
+.hl::after {
+  content: "";
+  position: absolute;
+  left: -2%;
+  right: -2%;
+  bottom: -0.12em;
+  height: 0.42em;
+  background: var(--accent);
+  opacity: 0.85;
+  z-index: -1;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M3 14 C 40 6, 90 4, 130 8 S 185 13, 197 7' stroke='black' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M3 14 C 40 6, 90 4, 130 8 S 185 13, 197 7' stroke='black' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+}
+:lang(hi) .hl { white-space: normal; }
+
+/* Hero crop field: colours for day and night, and the "grow on hover" effect. */
+.cropfield {
+  --cf-sky1: #8fd0f2; --cf-sky2: #e6f4fb; --cf-sun: #ffd75a; --cf-hill: #a3c977; --cf-trees: #4f8236;
+  --cf-grass: #7aa84a; --cf-soil: #8a5a35; --cf-soil2: #9c6a40; --cf-furrow: #6b4325; --cf-water: #74b4c3; --cf-water2: #b0dbe3;
+  --cf-stem: #3f7d2a; --cf-leaf: #4f9a33; --cf-leaf2: #2f6d22; --cf-gold: #e2b041; --cf-yellow: #f2c12e;
+  --cf-white: #fbfaf6; --cf-red: #d9412b; --cf-wood: #6e4526; --cf-ring: #fffbe8;
+}
+[data-theme="dark"] .cropfield {
+  --cf-sky1: #0c1730; --cf-sky2: #2a3a5c; --cf-sun: #efe9cf; --cf-hill: #213619; --cf-trees: #182a13;
+  --cf-grass: #1e3216; --cf-soil: #4a3020; --cf-soil2: #573a27; --cf-furrow: #2e1d13; --cf-water: #2c4f5c; --cf-water2: #3d6878;
+  --cf-stem: #5e9a45; --cf-leaf: #6aae4c; --cf-leaf2: #3f7d2f; --cf-gold: #d4a640; --cf-yellow: #e9c43a;
+  --cf-white: #f3f1ea; --cf-red: #e2553c; --cf-wood: #7a4f2c; --cf-ring: #f3e9c8;
+}
+.cf-strip { cursor: pointer; outline: none; }
+.cf-edge { fill: none; stroke: transparent; stroke-width: 3; }
+.cf-strip.is-on .cf-edge, .cf-strip:focus-visible .cf-edge { stroke: var(--cf-ring); }
+.cf-crop {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  transform: scale(0.02);
+  opacity: 0;
+  transition: transform 520ms var(--ease-out), opacity 260ms ease-out;
+}
+.cf-strip.is-on .cf-crop { transform: none; opacity: 1; }
+.cf-tag rect, .cf-tag path { fill: var(--surface); }
+.cf-tag-name { font-size: 22px; font-weight: 700; fill: var(--ink); }
+.cf-tag-ph { font-size: 15px; font-weight: 600; fill: var(--primary-ink); }
 @media (prefers-reduced-motion: reduce) {
+  .cf-crop { transition: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { animation: none !important; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

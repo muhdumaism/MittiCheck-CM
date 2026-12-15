@@ -56,20 +56,30 @@
     "farms": "My farms",
     "notifications": "Notifications",
     "unread": "{count, plural, =0 {No unread notifications} one {# unread notification} other {# unread notifications}}",
-    "primary": "Main"
+    "primary": "Main",
+    "guide": "Soil guide"
   },
   "landing": {
     "eyebrow": "Soil testing for farmers",
-    "title": "Know your soil before you spend on fertiliser",
+    "title": "<hl>Know your soil</hl> before you spend on fertiliser",
     "lead": "Book a slot at a soil testing lab near you, bring a soil sample from your field, and get your Soil Health report on your phone with clear advice for your next crop.",
     "cta": "Book a soil test",
     "ctaSecondary": "Log in",
     "openApp": "Open my account",
     "howTitle": "How it works",
     "steps": {
-      "book": { "title": "Book a slot", "body": "Pick a lab, a test and a time that suits you. You get an SMS with your booking code." },
-      "sample": { "title": "Bring your soil sample", "body": "Collect soil from 8–10 spots in your field, mix it, and bring about half a kilo to the lab." },
-      "report": { "title": "Read your report", "body": "In 3–7 days your report is on your phone, with fertiliser advice for the crop you plan to grow." }
+      "book": {
+        "title": "Book a slot",
+        "body": "Pick a lab, a test and a time that suits you. You get an SMS with your booking code."
+      },
+      "sample": {
+        "title": "Bring your soil sample",
+        "body": "Collect soil from 8–10 spots in your field, mix it, and bring about half a kilo to the lab."
+      },
+      "report": {
+        "title": "Read your report",
+        "body": "In 3–7 days your report is on your phone, with fertiliser advice for the crop you plan to grow."
+      }
     },
     "labsTitle": "Labs on MittiCheck",
     "labHours": "Open {open}–{close}, Monday to Saturday",
@@ -83,7 +93,47 @@
     "verifyLabel": "Report code",
     "verifyCta": "Check report",
     "footer": "MittiCheck is a community project with partner government soil testing labs.",
-    "footerStaff": "Lab staff login"
+    "footerStaff": "Lab staff login",
+    "trust": "With partner government soil testing labs",
+    "stats": {
+      "labs": "partner labs",
+      "from": "lowest test price",
+      "days": "days to your report, at the fastest",
+      "params": "nutrients checked"
+    },
+    "why": {
+      "title": "Why test your soil?",
+      "lead": "A soil test tells you what your field actually needs, so every rupee you spend on fertiliser does some work.",
+      "items": {
+        "save": {
+          "title": "Stop paying for what the soil already has",
+          "body": "See which nutrients are low and which are fine, and cut what you don't need."
+        },
+        "crop": {
+          "title": "Advice for the crop you plan",
+          "body": "Doses in kilos per acre for your next crop, in words you can act on."
+        },
+        "track": {
+          "title": "Watch your soil improve",
+          "body": "Every report is saved, so you can compare your field year after year."
+        }
+      }
+    },
+    "labsLead": "Government-run labs that test your soil and publish reports on MittiCheck.",
+    "pricesLead": "Pay at the lab when you bring your sample. No advance payment.",
+    "popular": "Most complete",
+    "bookThis": "Book this test",
+    "final": {
+      "title": "Your next crop starts with your soil",
+      "body": "It takes about two minutes to book. Bring your sample, and your report comes to your phone."
+    },
+    "field": {
+      "label": "A farm field. Each strip of land is a different crop: choose one to see it grow and the soil it likes.",
+      "hint": "Move over the field to see each crop",
+      "hintTouch": "Tap a strip of the field to see its crop",
+      "likes": "Likes soil pH {min}–{max}",
+      "detail": "{crop} grows best at pH {min}–{max}. A soil test tells you if your field fits."
+    }
   },
   "login": {
     "title": "Log in",
@@ -93,7 +143,11 @@
       "two": "Book soil tests and track them from sample to report.",
       "three": "Keep every report for every farm in one place."
     },
-    "steps": { "phone": "Mobile", "otp": "Code", "profile": "Your details" },
+    "steps": {
+      "phone": "Mobile",
+      "otp": "Code",
+      "profile": "Your details"
+    },
     "progressLabel": "Step {step} of {total}",
     "phoneTitle": "Enter your mobile number",
     "phoneHint": "We will send a 6-digit code by SMS.",
@@ -175,11 +229,20 @@
     "timeline": "Booking progress",
     "pending": "Waiting"
   },
-  "payment": { "PENDING": "Pay at lab", "PAID": "Paid", "WAIVED": "Fee waived" },
+  "payment": {
+    "PENDING": "Pay at lab",
+    "PAID": "Paid",
+    "WAIVED": "Fee waived"
+  },
   "book": {
     "title": "Book a soil test",
     "stepOf": "Step {step} of {total}",
-    "steps": { "farm": "Farm", "test": "Test", "slot": "Lab & time", "review": "Confirm" },
+    "steps": {
+      "farm": "Farm",
+      "test": "Test",
+      "slot": "Lab & time",
+      "review": "Confirm"
+    },
     "farmTitle": "Which field is this test for?",
     "farmHint": "Each test is for one field. Choose the field you will take the soil from.",
     "addFarm": "Add a new field",
@@ -219,11 +282,26 @@
     "sampleTitle": "How to collect your soil sample",
     "sampleIntro": "A good sample gives a correct report. It takes about 20 minutes.",
     "sampleSteps": {
-      "one": { "title": "Pick 8–10 spots", "body": "Walk across the field in a zig-zag. Skip spots near trees, bunds, compost pits and where fertiliser was just put." },
-      "two": { "title": "Dig a V-shaped pit", "body": "Clear grass and stones. Dig a V-shaped pit 15 cm (about one hand) deep with a clean spade." },
-      "three": { "title": "Take a slice", "body": "Cut a 2–3 cm thick slice from one side of the pit, top to bottom. Put it in a clean bucket." },
-      "four": { "title": "Mix and quarter", "body": "Mix all the soil, spread it in a circle, split it into four parts and throw away two opposite parts. Repeat until about half a kilo is left." },
-      "five": { "title": "Dry, pack and label", "body": "Dry it in shade, put it in a clean cloth or plastic bag, and write your name and booking code on it." }
+      "one": {
+        "title": "Pick 8–10 spots",
+        "body": "Walk across the field in a zig-zag. Skip spots near trees, bunds, compost pits and where fertiliser was just put."
+      },
+      "two": {
+        "title": "Dig a V-shaped pit",
+        "body": "Clear grass and stones. Dig a V-shaped pit 15 cm (about one hand) deep with a clean spade."
+      },
+      "three": {
+        "title": "Take a slice",
+        "body": "Cut a 2–3 cm thick slice from one side of the pit, top to bottom. Put it in a clean bucket."
+      },
+      "four": {
+        "title": "Mix and quarter",
+        "body": "Mix all the soil, spread it in a circle, split it into four parts and throw away two opposite parts. Repeat until about half a kilo is left."
+      },
+      "five": {
+        "title": "Dry, pack and label",
+        "body": "Dry it in shade, put it in a clean cloth or plastic bag, and write your name and booking code on it."
+      }
     },
     "sampleDont": "Do not use fertiliser bags, and do not take soil from wet or waterlogged spots.",
     "farmSaved": "Field added",
@@ -231,7 +309,11 @@
   },
   "bookings": {
     "title": "My tests",
-    "tabs": { "upcoming": "Upcoming", "inProgress": "In progress", "completed": "Completed" },
+    "tabs": {
+      "upcoming": "Upcoming",
+      "inProgress": "In progress",
+      "completed": "Completed"
+    },
     "emptyUpcoming": "No upcoming tests",
     "emptyUpcomingBody": "Book a slot and bring your soil sample to the lab.",
     "emptyInProgress": "Nothing being tested right now",
@@ -312,7 +394,20 @@
     "mn": "Manganese (Mn)",
     "cu": "Copper (Cu)",
     "b": "Boron (B)",
-    "short": { "ph": "pH", "ec": "EC", "oc": "OC", "n": "N", "p": "P", "k": "K", "s": "S", "zn": "Zn", "fe": "Fe", "mn": "Mn", "cu": "Cu", "b": "B" }
+    "short": {
+      "ph": "pH",
+      "ec": "EC",
+      "oc": "OC",
+      "n": "N",
+      "p": "P",
+      "k": "K",
+      "s": "S",
+      "zn": "Zn",
+      "fe": "Fe",
+      "mn": "Mn",
+      "cu": "Cu",
+      "b": "B"
+    }
   },
   "ratings": {
     "low": "Low",
@@ -338,7 +433,19 @@
     "soybean": "Soybean",
     "groundnut": "Groundnut",
     "tomato": "Tomato",
-    "onion": "Onion"
+    "onion": "Onion",
+    "ragi": "Ragi (finger millet)",
+    "potato": "Potato",
+    "chickpea": "Chickpea",
+    "pigeonpea": "Pigeonpea (tur)",
+    "greengram": "Green gram (moong)",
+    "blackgram": "Black gram (urad)",
+    "tea": "Tea",
+    "coffee": "Coffee",
+    "cardamom": "Cardamom",
+    "coconut": "Coconut",
+    "banana": "Banana",
+    "blackpepper": "Black pepper"
   },
   "irrigation": {
     "RAINFED": "Rain-fed",
@@ -377,7 +484,8 @@
     "ph_slightly_alkaline": "Soil is slightly alkaline. Add farmyard manure or compost every season and prefer acid-forming fertilisers such as ammonium sulphate.",
     "ph_strongly_alkaline": "Soil is strongly alkaline. Apply gypsum (the lab can work out the dose), add plenty of organic manure and keep the field well drained.",
     "maintain": "Your soil is in good shape. Keep adding organic manure and follow the normal fertiliser dose.",
-    "retest": "Test your soil again in 2–3 years, or sooner if you change crops or see poor growth."
+    "retest": "Test your soil again in 2–3 years, or sooner if you change crops or see poor growth.",
+    "perplant_dose": "For {crop}, fertiliser is dosed per palm, plant or vine, not per acre. Use the {crop} dose in the soil guide, giving more of the nutrients rated low above."
   },
   "farms": {
     "title": "My farms",
@@ -424,15 +532,42 @@
     "open": "Open"
   },
   "notifications": {
-    "booking_confirmed": { "title": "Booking confirmed", "body": "Your soil test {code} is booked at {lab} on {date}, {time}." },
-    "booking_rescheduled": { "title": "Booking moved", "body": "Booking {code} is now at {lab} on {date}, {time}." },
-    "booking_cancelled": { "title": "Booking cancelled", "body": "Booking {code} has been cancelled." },
-    "booking_no_show": { "title": "Missed slot", "body": "Booking {code} was marked as missed. Book again when you are ready." },
-    "sample_collected": { "title": "Sample received", "body": "The lab has received your sample for {code}." },
-    "in_testing": { "title": "Testing started", "body": "Your sample for {code} is being tested." },
-    "report_ready": { "title": "Your soil report is ready", "body": "Report for booking {code} is ready. Open it to see your results and advice." },
-    "report_revised": { "title": "Report updated", "body": "The lab has updated your report for {code} (version {version})." },
-    "reminder": { "title": "Soil test tomorrow", "body": "Reminder: bring your soil sample to {lab} tomorrow at {time}. Booking {code}." }
+    "booking_confirmed": {
+      "title": "Booking confirmed",
+      "body": "Your soil test {code} is booked at {lab} on {date}, {time}."
+    },
+    "booking_rescheduled": {
+      "title": "Booking moved",
+      "body": "Booking {code} is now at {lab} on {date}, {time}."
+    },
+    "booking_cancelled": {
+      "title": "Booking cancelled",
+      "body": "Booking {code} has been cancelled."
+    },
+    "booking_no_show": {
+      "title": "Missed slot",
+      "body": "Booking {code} was marked as missed. Book again when you are ready."
+    },
+    "sample_collected": {
+      "title": "Sample received",
+      "body": "The lab has received your sample for {code}."
+    },
+    "in_testing": {
+      "title": "Testing started",
+      "body": "Your sample for {code} is being tested."
+    },
+    "report_ready": {
+      "title": "Your soil report is ready",
+      "body": "Report for booking {code} is ready. Open it to see your results and advice."
+    },
+    "report_revised": {
+      "title": "Report updated",
+      "body": "The lab has updated your report for {code} (version {version})."
+    },
+    "reminder": {
+      "title": "Soil test tomorrow",
+      "body": "Reminder: bring your soil sample to {lab} tomorrow at {time}. Booking {code}."
+    }
   },
   "sms": {
     "otp": "{code} is your MittiCheck login code. It is valid for 5 minutes. Do not share it with anyone.",
@@ -483,8 +618,16 @@
     "breadcrumbs": "Breadcrumbs",
     "labSwitcher": "Lab",
     "allLabs": "All labs",
-    "roles": { "STAFF": "Lab staff", "ADMIN": "Admin", "FARMER": "Farmer" },
-    "crumbs": { "book": "Book on behalf", "label": "Sample label", "details": "Details" },
+    "roles": {
+      "STAFF": "Lab staff",
+      "ADMIN": "Admin",
+      "FARMER": "Farmer"
+    },
+    "crumbs": {
+      "book": "Book on behalf",
+      "label": "Sample label",
+      "details": "Details"
+    },
     "nav": {
       "label": "Admin navigation",
       "manage": "Manage",
@@ -504,7 +647,8 @@
       "testTypes": "Test types",
       "ratings": "Rating ranges",
       "audit": "Audit log",
-      "settings": "Settings"
+      "settings": "Settings",
+      "directory": "Lab directory"
     },
     "search": {
       "open": "Search bookings, farmers and pages",
@@ -606,7 +750,12 @@
       "pick": "Choose a booking on the left to collect its sample.",
       "depth": "Depth (cm)",
       "condition": "Condition",
-      "conditions": { "NORMAL": "Normal", "MOIST": "Moist", "DRY": "Dry", "CONTAMINATED": "Contaminated" },
+      "conditions": {
+        "NORMAL": "Normal",
+        "MOIST": "Moist",
+        "DRY": "Dry",
+        "CONTAMINATED": "Contaminated"
+      },
       "collect": "Collect sample",
       "collected": "Sample {code} recorded",
       "printLabel": "Print label",
@@ -793,7 +942,11 @@
       "title": "Audit log",
       "description": "Every booking status change and admin action, newest first.",
       "filter": "Show",
-      "types": { "all": "Everything", "status": "Status changes", "admin": "Admin actions" },
+      "types": {
+        "all": "Everything",
+        "status": "Status changes",
+        "admin": "Admin actions"
+      },
       "empty": "Nothing logged yet",
       "setStatus": "set"
     },
@@ -885,6 +1038,188 @@
       "date": "Choose a date.",
       "weeks": "Choose 1 to 12 weeks.",
       "lab": "Choose a lab."
+    }
+  },
+  "datasets": {
+    "nav": {
+      "labs": "Lab directory",
+      "guide": "Soil guide",
+      "data": "Soil data",
+      "home": "Home"
+    },
+    "realBadge": "Real data",
+    "syntheticBadge": "Synthetic demo data",
+    "englishOnly": "Names, addresses and reference text are shown in English, as published by the source.",
+    "source": "Source",
+    "license": "Licence",
+    "retrieved": "Retrieved {date}",
+    "notAvailable": "Not available",
+    "viewSource": "View source",
+    "files": "Original dataset files",
+    "filesLead": "Download the files these pages are built from.",
+    "labs": {
+      "title": "Soil testing labs in India",
+      "lead": "{count} labs across {states} states and union territories, from official government, ICAR, university and NABL sources.",
+      "search": "Search by name, district or PIN",
+      "state": "State or UT",
+      "anyState": "All states and UTs",
+      "ownership": "Ownership",
+      "anyOwnership": "Any ownership",
+      "nabl": "NABL accredited only",
+      "apply": "Show labs",
+      "results": "{count, plural, one {# lab} other {# labs}}",
+      "empty": "No labs match",
+      "emptyBody": "Try another state, or clear the search.",
+      "verified": "Verified",
+      "partial": "Partially verified",
+      "nablBadge": "NABL accredited",
+      "onMitticheck": "Bookable on MittiCheck",
+      "ownerships": {
+        "government": "Government",
+        "research": "Research institution",
+        "university": "University",
+        "private": "Private"
+      },
+      "contact": "Contact",
+      "address": "Address",
+      "phone": "Phone",
+      "email": "Email",
+      "website": "Website",
+      "accreditation": "NABL certificate",
+      "status": "Status",
+      "category": "Type",
+      "facilities": "Facilities",
+      "parametersTested": "Parameters tested",
+      "collection": "Sample collection",
+      "submission": "Sample submission",
+      "delivery": "Report delivery",
+      "coordsNote": "Map location is not published for this lab, so it is not shown.",
+      "back": "All labs",
+      "byState": "Labs by state",
+      "verifiedNote": "Verification: {status}. Confirm opening hours with the lab before visiting.",
+      "addToApp": "Add to MittiCheck as a bookable lab",
+      "added": "Added as {code}. Create its time slots under Slots.",
+      "alreadyAdded": "Already on MittiCheck as {code}",
+      "openAdmin": "Open in admin"
+    },
+    "guide": {
+      "title": "Soil guide",
+      "lead": "What each soil test measures, what the result means and how to fix problems, from the national Soil Health Card methods manual and ICAR guidance.",
+      "params": "Soil parameters",
+      "paramsLead": "{count} parameters in {groups} groups.",
+      "crops": "Crops and their soil needs",
+      "cropsLead": "Preferred pH, salt tolerance and nutrient needs for {count} Indian crops.",
+      "onCard": "On your report",
+      "back": "Soil guide",
+      "allCrops": "All crops",
+      "sections": {
+        "description": "What it is",
+        "unit": "Unit",
+        "basis": "Elemental or oxide basis",
+        "method": "Lab method",
+        "equipment": "Equipment",
+        "ranges": "Interpretation ranges",
+        "classification": "Low, medium and high",
+        "significance": "Why it matters",
+        "deficiency": "If it is too low",
+        "excess": "If it is too high",
+        "corrective": "How to correct it",
+        "crops": "Relevant crops",
+        "reference": "Official reference"
+      },
+      "crop": {
+        "ph": "Preferred pH",
+        "ec": "Salt (EC) limit",
+        "soils": "Suitable soils",
+        "npk": "Nutrient needs",
+        "micro": "Key micronutrients",
+        "symptoms": "Deficiency symptoms",
+        "irrigation": "Water needs",
+        "notes": "Soil suitability",
+        "amendments": "Soil amendments",
+        "fertiliser": "Fertiliser advice",
+        "states": "Main growing states",
+        "scientific": "Scientific name"
+      }
+    },
+    "data": {
+      "title": "Real soil data from India",
+      "lead": "{samples} real soil samples and {measurements} lab measurements from {studies} published Indian studies, across {states} states.",
+      "tiles": {
+        "samples": "Soil samples",
+        "measurements": "Measurements",
+        "states": "States",
+        "comparable": "Comparable with Soil Health Card ratings"
+      },
+      "byState": "Samples by state",
+      "distribution": "How the real samples rate",
+      "distributionLead": "Share of comparable samples in each Soil Health Card band.",
+      "median": "Median {value}",
+      "comparableCount": "{count, plural, one {# sample} other {# samples}}",
+      "flags": "Quality checks",
+      "flagsLead": "No values were changed. A different unit is converted only where the dataset's quality report gives the rule. Values that cannot be compared fairly are shown but left out of ratings.",
+      "flagNames": {
+        "pass": "Standard unit",
+        "gkg": "Organic carbon in g/kg (÷ 10)",
+        "oxide": "Reported as P₂O₅ / K₂O (converted)",
+        "uscm": "EC in µS/cm (÷ 1000)",
+        "total": "Total nutrient, not plant-available",
+        "anomaly": "Unusual unit in source",
+        "alkaline": "Strongly alkaline (checked)"
+      },
+      "samples": "All samples",
+      "filterState": "State",
+      "anyState": "All states",
+      "cols": {
+        "id": "Sample",
+        "location": "Place",
+        "crop": "Land use",
+        "soil": "Soil type",
+        "values": "Key values"
+      },
+      "sources": "Sources and licences",
+      "repositories": "More open soil data for India",
+      "repositoriesLead": "Catalogued by the dataset for future bulk import.",
+      "sample": {
+        "back": "All samples",
+        "measured": "Measured",
+        "standardised": "For comparison",
+        "notCompared": "Not compared",
+        "flag": "Quality check",
+        "method": "Method",
+        "depth": "Depth",
+        "collected": "Collected",
+        "soilType": "Soil type",
+        "landUse": "Land use",
+        "institution": "Institution",
+        "location": "Location",
+        "coords": "Coordinates",
+        "parameter": "Parameter",
+        "rating": "Rating"
+      },
+      "tableNote": "Values are shown in the units the Soil Health Card uses (N, P, K in kg/ha). — means not measured, or not comparable."
+    },
+    "compare": {
+      "title": "Compared with real Indian soils",
+      "lead": "Where your results sit among real lab results from {scope}.",
+      "scopeIndia": "published Indian studies",
+      "higherThan": "Higher than {pct}% of {n} samples",
+      "median": "Median {value}",
+      "learn": "What is this?",
+      "seeData": "See the real soil data"
+    },
+    "cropFit": {
+      "title": "Is this soil right for {crop}?",
+      "ph": "Soil pH {value}",
+      "phPrefers": "{crop} prefers pH {min}–{max}",
+      "ec": "Salt (EC) {value} dS/m",
+      "ecLimit": "{crop} is affected above {max} dS/m",
+      "ok": "Suits {crop}",
+      "acidic": "Too acidic",
+      "alkaline": "Too alkaline",
+      "salty": "Too salty",
+      "guide": "Soil needs of {crop}",
+      "none": "No soil reference for this crop yet."
     }
   }
 }
