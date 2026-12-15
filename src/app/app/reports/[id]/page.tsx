@@ -15,6 +15,8 @@ import { RecommendationsView } from "@/components/soil/recommendations-view";
 import { ReportActions } from "@/components/soil/share-buttons";
 import { TrendChartLazy as TrendChart } from "@/components/soil/trend-chart-lazy";
 import { formatDate, formatDateTime } from "@/lib/utils";
+import { ReportInsights } from "@/components/soilcare/report-insights";
+import { PARAMETERS } from "@/lib/soilcare";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("reports");
@@ -43,6 +45,7 @@ export default async function ReportDetail({ params }: { params: Promise<{ id: s
   });
 
   const ratings = report.ratings as SoilRatings;
+  const guideLinks = Object.fromEntries(PARAMETERS.filter((p) => p.appKey).map((p) => [p.appKey, `/guide/${p.slug}`]));
   const counts = { low: 0, medium: 0, ok: 0 };
   for (const k of PARAMETER_KEYS) if (typeof values[k] === "number") counts[toneFor(k, ratings[k] ?? rateParameter(k, values[k]!, ranges), ranges)]++;
 
@@ -85,7 +88,7 @@ export default async function ReportDetail({ params }: { params: Promise<{ id: s
         <h2 id="results" className="text-lg font-bold text-ink">
           {t("reports.results")}
         </h2>
-        <ResultsTable values={values} params={params_} ranges={ranges} ratings={ratings} />
+        <ResultsTable values={values} params={params_} ranges={ranges} ratings={ratings} guideLinks={guideLinks} />
       </section>
 
       <section aria-labelledby="advice" className="flex flex-col gap-3">
@@ -94,6 +97,8 @@ export default async function ReportDetail({ params }: { params: Promise<{ id: s
         </h2>
         <RecommendationsView recs={recs} crop={b.plannedCrop} />
       </section>
+
+      <ReportInsights values={values} crop={b.plannedCrop} state={b.farmer.state} ranges={ranges} />
 
       {history.length > 1 && (
         <section aria-labelledby="trend" className="flex flex-col gap-3 rounded-[10px] border border-border bg-surface p-4 sm:p-5">

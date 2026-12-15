@@ -49,6 +49,24 @@ Each `messages/<code>.json` is a language; add a file (copy `en.json`, translate
 
 Defaults are in `src/config/soil-ranges.ts` and can be overridden at Admin → Rating ranges. **They must be verified with the partner lab.** Recommendation rules are in `src/config/recommendation-rules.ts` and crop doses in `src/config/crops.ts`.
 
+## SOIL CARE datasets (real Indian reference data)
+
+The app ships with the SOIL CARE dataset collection (retrieved 2026-12-15), converted to `src/data/soilcare/*.json`:
+
+| Dataset | What | Where it shows |
+|---|---|---|
+| A · 248 soil testing labs (real) | All 36 states/UTs, verification status, NABL | `/labs` directory; admins can add any lab to MittiCheck as a bookable lab |
+| B · 27 soil parameters (real) | Methods, ranges, deficiency/excess, corrective measures | `/guide/<parameter>`; linked from every result on a farmer's report |
+| C · 100 real samples / 988 measurements | From 9 published Indian studies | `/data` explorer and "Compared with real Indian soils" on reports |
+| E · 21 crop–soil profiles (real) | Preferred pH, EC limit, NPK | `/guide/crops/<crop>`, "Is this soil right for…" on reports; 12 crops added to booking |
+| D + F · synthetic demo | 60 farmers, 85 plots, 40 appointments, 20 reports | Optional: `SEED_SOILCARE_DEMO=1` (or `npm run db:soilcare-demo`) |
+
+Real soil results keep their published value and unit; a value is converted for comparison only where the dataset's data quality report gives the rule (g/kg→%, µS/cm→dS/m, P₂O₅/K₂O→P/K, mg/kg→kg/ha). Total-nutrient and anomalous-unit values are shown but never compared. "Not Available" stays not available.
+
+Synthetic demo records are labelled everywhere (names "Demo farmer FRM-SYN-…", booking codes `SYN-…`, notes "SYNTHETIC DEMONSTRATION DATA"); their phones start with 0 so nobody can log in as them. Remove with `npx tsx prisma/seed-soilcare-demo.ts --remove`.
+
+To refresh the data from a newer copy of the collection: `npm run data:soilcare -- "<path to SOIL_CARE_DATA>"`.
+
 ## Deploying with Dokploy (Docker)
 
 1. In Dokploy create an **Application**, connect this GitHub repo, and set **Build Type = Dockerfile** (path `Dockerfile`).
@@ -62,6 +80,7 @@ Defaults are in `src/config/soil-ranges.ts` and can be overridden at Admin → R
    SHOW_DEV_OTP=1        # demo only: shows login codes on screen until real SMS is set up
    SEED_DEMO_DATA=1      # optional: loads demo labs/farmers into an EMPTY database on first start
    SEED_CATALOG=1        # optional: adds the 3 ready-made labs, 4 test types and 4 weeks of slots; never deletes or changes data
+   SEED_SOILCARE_DEMO=1  # optional: SOIL CARE synthetic demo farmers, bookings and reports (labelled SYNTHETIC)
    ```
 4. **Domains**: add your domain, container port `3000`, HTTPS on. HTTPS is required: login cookies are `Secure` in production.
 5. **Reminders**: add a Dokploy *Schedule* (or any cron) that runs daily at 18:00 IST:

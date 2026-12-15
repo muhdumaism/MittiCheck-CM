@@ -17,7 +17,9 @@
     "db:reset": "prisma db push --skip-generate && tsx prisma/seed.ts",
     "db:pg:schema": "node scripts/make-postgres-schema.mjs",
     "postinstall": "prisma generate",
-    "db:catalog": "tsx prisma/seed-catalog.ts"
+    "db:catalog": "tsx prisma/seed-catalog.ts",
+    "data:soilcare": "node scripts/import-soilcare.mjs",
+    "db:soilcare-demo": "tsx prisma/seed-soilcare-demo.ts"
   },
   "dependencies": {
     "@fontsource/manrope": "^5.3.0",

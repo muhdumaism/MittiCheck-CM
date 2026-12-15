@@ -1,5 +1,6 @@
 import {
   Building2,
+  Library,
   CalendarDays,
   ClipboardList,
   FileText,
@@ -35,6 +36,7 @@ export const NAV_MAIN: NavItem[] = [
 
 export const NAV_ADMIN: NavItem[] = [
   { href: "/admin/labs", key: "labs", icon: Building2, adminOnly: true },
+  { href: "/labs", key: "directory", icon: Library },
   { href: "/admin/staff", key: "staff", icon: UserCog, adminOnly: true },
   { href: "/admin/test-types", key: "testTypes", icon: TestTubes, adminOnly: true },
   { href: "/admin/ratings", key: "ratings", icon: SlidersHorizontal, adminOnly: true },

@@ -70,6 +70,8 @@ model Lab {
   id        String   @id @default(cuid())
   name      String
   code      String   @unique
+  /// SOIL CARE lab directory id (e.g. LAB-IN-100) when this lab was added from the India lab directory.
+  directoryId String?
   address   String
   district  String
   state     String
@@ -81,6 +83,8 @@ model Lab {
 
   staff StaffLab[]
   slots Slot[]
+
+  @@index([directoryId])
 }
 
 model StaffLab {

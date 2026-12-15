@@ -47,6 +47,13 @@ if [ "${SEED_CATALOG:-0}" = "1" ]; then
   node node_modules/tsx/dist/cli.mjs prisma/seed-catalog.ts || echo "WARNING: catalogue setup failed; starting anyway." >&2
 fi
 
+# SOIL CARE synthetic demonstration data (60 demo farmers, 40 bookings, 20 reports at real directory labs).
+# Clearly labelled; skipped if already present. Remove later with: npx tsx prisma/seed-soilcare-demo.ts --remove
+if [ "${SEED_SOILCARE_DEMO:-0}" = "1" ]; then
+  echo "Adding SOIL CARE synthetic demo data (if not already present)…"
+  node node_modules/tsx/dist/cli.mjs prisma/seed-soilcare-demo.ts || echo "WARNING: SOIL CARE demo import failed; starting anyway." >&2
+fi
+
 echo "Starting MittiCheck on port ${PORT:-3000}"
 # Always listen on all interfaces: Docker overwrites $HOSTNAME with the container ID, which would make
 # Next.js bind only to that name and leave the proxy (Traefik/Dokploy) unable to connect ("Bad Gateway").

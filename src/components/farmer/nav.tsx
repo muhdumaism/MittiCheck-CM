@@ -20,6 +20,7 @@ const DESKTOP = [
   { href: "/app/bookings", key: "myTests" },
   { href: "/app/reports", key: "reports" },
   { href: "/app/farms", key: "farms" },
+  { href: "/guide", key: "guide" },
   { href: "/app/profile", key: "profile" },
 ] as const;
 
