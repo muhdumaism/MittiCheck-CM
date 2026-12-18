@@ -2,6 +2,8 @@
 
 **Soil Testing Appointment and Digital Report Access Portal**
 
+**Live demo: [mitti.uschat.fun](https://mitti.uschat.fun)**
+
 Book soil-testing slots and read digital Soil Health reports. Farmers use a mobile-first app (`/app`); lab staff and admins use `/admin`.
 
 ## About this project
