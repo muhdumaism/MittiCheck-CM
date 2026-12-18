@@ -49,6 +49,10 @@ A secure, easy-to-use platform is needed to connect farmers, lab staff and admin
 - Set up and test real SMS delivery through MSG91 or another provider. Login codes are only printed to the server log or shown on screen for now.
 - Explore soil-health and fertiliser recommendations based on larger-scale analysis.
 
+## Architecture
+
+[![Architecture diagram of muhdumaism/mitticheck-cm](https://gitdiagram.com/muhdumaism/mitticheck-cm/diagram.png)](https://gitdiagram.com/muhdumaism/mitticheck-cm?utm_source=readme&utm_medium=picture)
+
 ## Quick start
 
 ```bash
