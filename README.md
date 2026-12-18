@@ -1,6 +1,51 @@
 # MittiCheck
 
+**Soil Testing Appointment and Digital Report Access Portal**
+
 Book soil-testing slots and read digital Soil Health reports. Farmers use a mobile-first app (`/app`); lab staff and admins use `/admin`.
+
+## About this project
+
+MittiCheck is a community project built by **Group 13** as a mini project for the Department of Artificial Intelligence & Machine Learning, Acharya Institute of Technology, Soladevanahalli, Bengaluru – 560 107.
+
+| Team | |
+|---|---|
+| Members | Avani S · Devika Devaraj · Jeswin George · Muhammed Umais M |
+| Guide | Nanditha Tarikeri, Teaching Assistant |
+
+### Problem statement
+
+Soil testing tells farmers about soil fertility, pH and available nutrients, but booking a test and collecting the report is often slow and manual:
+
+- Booking a soil-testing appointment by hand takes time.
+- Farmers find it hard to identify, track or find their bookings later.
+- Lab, date, time and farm details need to be managed in one organised place.
+- Testing charges differ from lab to lab and test to test.
+- Preparing and handing out reports by hand delays the results.
+- Soil-testing information and lab records are not kept in one central place.
+
+A secure, easy-to-use platform is needed to connect farmers, lab staff and administrators.
+
+### Objectives
+
+1. Build a web platform for booking and scheduling soil-testing appointments, with a unique code to track each booking.
+2. Give farmers, staff and administrators secure portals, each limited to what that role may do, for managing appointments and soil-testing information.
+3. Generate structured PDF soil reports automatically and let farmers read and download them in English or Hindi.
+
+### How it works
+
+1. A farmer logs in with their phone number and a one-time code (OTP).
+2. The farmer enters farm and soil details, picks a lab and a soil test, and sees the price.
+3. The farmer picks a date and time, confirms, and gets a unique booking code to track the appointment.
+4. Lab staff manage the booking and enter the soil test values. Staff can only see their own lab.
+5. The server creates a PDF report in English or Hindi with a QR code that anyone can scan to check the report is genuine.
+6. The farmer reads and downloads the report.
+
+### Future work
+
+- Add more crop information and soil-data analysis.
+- Set up and test real SMS delivery through MSG91 or another provider. Login codes are only printed to the server log or shown on screen for now.
+- Explore soil-health and fertiliser recommendations based on larger-scale analysis.
 
 ## Quick start
 
