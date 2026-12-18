@@ -102,14 +102,21 @@ A secure, easy-to-use platform is needed to connect farmers, lab staff and admin
 ### How it works
 
 ```mermaid
-flowchart LR
-    A[📱 Farmer logs in<br/>with phone + OTP] --> B[Picks lab, test,<br/>date and time]
-    B --> C[Gets a unique<br/>booking code]
-    C --> D[🧪 Lab collects<br/>the sample]
-    D --> E[Staff enter<br/>soil values]
-    E --> F[📄 PDF report with<br/>QR, English / Hindi]
-    F --> G[Farmer reads and<br/>downloads it]
-    F --> H[✅ Anyone can verify<br/>it by QR]
+flowchart TB
+    subgraph S1 [📱 Farmer]
+        direction LR
+        A[Logs in with<br/>phone + OTP] --> B[Picks lab, test,<br/>date and time] --> C[Gets a unique<br/>booking code]
+    end
+    subgraph S2 [🧪 Lab]
+        direction LR
+        D[Collects<br/>the sample] --> E[Staff enter<br/>soil values] --> F[PDF report with QR<br/>English / Hindi]
+    end
+    subgraph S3 [📄 Report]
+        direction LR
+        G[Farmer reads and<br/>downloads it]
+        H[Anyone can verify<br/>it by QR]
+    end
+    S1 --> S2 --> S3
 ```
 
 ## 🛠 Tech stack
