@@ -1,19 +1,38 @@
+<div align="center">
+
+<img src="public/icons/icon-512.png" alt="MittiCheck logo" width="112" height="112" />
+
 # MittiCheck
 
-**Soil Testing Appointment and Digital Report Access Portal**
+### Soil Testing Appointment and Digital Report Access Portal
 
-**Live demo: [mitti.uschat.fun](https://mitti.uschat.fun)**
+Book a soil test in a few taps, follow it with a unique code, and get a bilingual Soil Health report that anyone can verify by QR.
 
-Book soil-testing slots and read digital Soil Health reports. Farmers use a mobile-first app (`/app`); lab staff and admins use `/admin`.
+[![Live demo](https://img.shields.io/badge/Live_demo-mitti.uschat.fun-2f7a45?style=for-the-badge&logo=googlechrome&logoColor=white)](https://mitti.uschat.fun)
 
-## About this project
+![Next.js](https://img.shields.io/badge/Next.js_15-000000?style=flat-square&logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React_19-20232a?style=flat-square&logo=react&logoColor=61dafb)
+![TypeScript](https://img.shields.io/badge/TypeScript_6-3178c6?style=flat-square&logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_4-0f172a?style=flat-square&logo=tailwindcss&logoColor=38bdf8)
+![Prisma](https://img.shields.io/badge/Prisma_6-2d3748?style=flat-square&logo=prisma&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169e1?style=flat-square&logo=postgresql&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ed?style=flat-square&logo=docker&logoColor=white)
+![English | हिन्दी](https://img.shields.io/badge/English_|_हिन्दी-c97a3c?style=flat-square)
 
-MittiCheck is a community project built by **Group 13** as a mini project for the Department of Artificial Intelligence & Machine Learning, Acharya Institute of Technology, Soladevanahalli, Bengaluru – 560 107.
+[Live demo](https://mitti.uschat.fun) · [Features](#-features) · [Tech stack](#-tech-stack) · [Architecture](#-architecture) · [Quick start](#-quick-start) · [Deploy](#-deploying-with-dokploy-docker)
+
+</div>
+
+---
+
+## 🌱 About this project
+
+MittiCheck is a community project built by **Group 13** as a mini project for the **Department of Artificial Intelligence & Machine Learning, Acharya Institute of Technology**, Soladevanahalli, Bengaluru – 560 107.
 
 | Team | |
 |---|---|
-| Members | Avani S · Devika Devaraj · Jeswin George · Muhammed Umais M |
-| Guide | Nanditha Tarikeri, Teaching Assistant |
+| 👥 Members | Avani S · Devika Devaraj · Jeswin George · Muhammed Umais M |
+| 🎓 Guide | Nanditha Tarikeri, Teaching Assistant |
 
 ### Problem statement
 
@@ -34,26 +53,108 @@ A secure, easy-to-use platform is needed to connect farmers, lab staff and admin
 2. Give farmers, staff and administrators secure portals, each limited to what that role may do, for managing appointments and soil-testing information.
 3. Generate structured PDF soil reports automatically and let farmers read and download them in English or Hindi.
 
+## ✨ Features
+
+<table>
+<tr>
+<td width="33%" valign="top">
+
+**👨‍🌾 Farmer app** (`/app`)
+
+- Phone + OTP login, no password
+- Save farms and plots
+- Pick a lab, test, date and time
+- See the price before booking
+- Unique booking code to track it
+- Read and download the PDF report
+- Crop-wise fertiliser advice
+- Works on low-end phones; installable and usable offline
+
+</td>
+<td width="33%" valign="top">
+
+**🧪 Lab staff & admin** (`/admin`)
+
+- Booking queue and status changes
+- Sample collection with sample codes
+- Enter soil values; the report is built automatically
+- Slot calendar with capacity limits
+- Manage labs, staff, test types and prices
+- Editable soil rating ranges
+- CSV export, quick search, audit log
+- Staff see only their own lab
+
+</td>
+<td width="33%" valign="top">
+
+**🌍 Public pages**
+
+- `/verify/<code>`: scan the report's QR to check it is genuine
+- `/labs`: directory of 248 real Indian soil labs
+- `/guide`: 27 soil parameters and 21 crop profiles explained
+- `/data`: explore 100 real Indian soil samples
+- Full English and Hindi throughout
+
+</td>
+</tr>
+</table>
+
 ### How it works
 
-1. A farmer logs in with their phone number and a one-time code (OTP).
-2. The farmer enters farm and soil details, picks a lab and a soil test, and sees the price.
-3. The farmer picks a date and time, confirms, and gets a unique booking code to track the appointment.
-4. Lab staff manage the booking and enter the soil test values. Staff can only see their own lab.
-5. The server creates a PDF report in English or Hindi with a QR code that anyone can scan to check the report is genuine.
-6. The farmer reads and downloads the report.
+```mermaid
+flowchart LR
+    A[📱 Farmer logs in<br/>with phone + OTP] --> B[Picks lab, test,<br/>date and time]
+    B --> C[Gets a unique<br/>booking code]
+    C --> D[🧪 Lab collects<br/>the sample]
+    D --> E[Staff enter<br/>soil values]
+    E --> F[📄 PDF report with<br/>QR, English / Hindi]
+    F --> G[Farmer reads and<br/>downloads it]
+    F --> H[✅ Anyone can verify<br/>it by QR]
+```
 
-### Future work
+## 🛠 Tech stack
 
-- Add more crop information and soil-data analysis.
-- Set up and test real SMS delivery through MSG91 or another provider. Login codes are only printed to the server log or shown on screen for now.
-- Explore soil-health and fertiliser recommendations based on larger-scale analysis.
+| Layer | Technologies |
+|---|---|
+| **Framework** | [Next.js 15](https://nextjs.org) (App Router, Server Components, Server Actions) · [React 19](https://react.dev) · [TypeScript 6](https://www.typescriptlang.org) · Node.js |
+| **Interface** | [Tailwind CSS 4](https://tailwindcss.com) · [Radix UI](https://www.radix-ui.com) (dialogs, menus, tabs) · [lucide-react](https://lucide.dev) icons · [cmdk](https://cmdk.paco.me) command palette · [Sonner](https://sonner.emilkowal.ski) toasts · [Recharts 3](https://recharts.org) charts |
+| **Forms & validation** | [React Hook Form](https://react-hook-form.com) · [Zod 4](https://zod.dev) (the same rules on the browser and the server) |
+| **Languages** | [next-intl](https://next-intl.dev) · English and Hindi message files · Manrope and Noto Sans Devanagari fonts |
+| **Database** | [Prisma 6](https://www.prisma.io) ORM · PostgreSQL in production · SQLite for local development and demos |
+| **Login & security** | Phone + OTP (codes stored only as HMAC hashes, 5-minute expiry, 5 tries) · signed JWT session cookies with [jose](https://github.com/panva/jose) · role checks for farmer, staff and admin · per-lab access for staff · audit log |
+| **Reports** | [@react-pdf/renderer](https://react-pdf.org) server-side PDFs · [qrcode](https://github.com/soldair/node-qrcode) for verification QR codes |
+| **Offline & mobile** | Web app manifest and service worker (installable, works offline) |
+| **SMS** | Pluggable provider: console log by default, MSG91 ready to configure |
+| **Testing & quality** | [Vitest](https://vitest.dev) unit tests · [Playwright](https://playwright.dev) end-to-end tests on desktop and mobile · ESLint 9 · TypeScript strict mode |
+| **Deployment** | [Docker](https://www.docker.com) · [Dokploy](https://dokploy.com) · Traefik (HTTPS) · GitHub · Vercel supported too |
+| **Data** | SOIL CARE collection of real Indian soil-testing datasets (labs, parameters, samples, crops) |
 
-## Architecture
+## 🏗 Architecture
 
 [![Architecture diagram of muhdumaism/mitticheck-cm](https://gitdiagram.com/muhdumaism/mitticheck-cm/diagram.png)](https://gitdiagram.com/muhdumaism/mitticheck-cm?utm_source=readme&utm_medium=picture)
 
-## Quick start
+### Project structure
+
+```text
+├── src/
+│   ├── app/            Pages and routes: landing, login, farmer app (/app), admin panel (/admin),
+│   │                   public pages (/labs, /guide, /data, /verify) and API routes (/api)
+│   ├── components/     Reusable UI, grouped by area (farmer, admin, booking, soil, landing, ui)
+│   ├── lib/            Logic: auth & OTP, booking rules, PDF reports, SMS, soil ratings, datasets
+│   ├── config/         Crops & doses, soil ranges, advice rules, ready-made labs and tests
+│   ├── data/soilcare/  SOIL CARE datasets as JSON
+│   ├── i18n/           Language loading
+│   └── middleware.ts   Keeps each role in its own area
+├── messages/           All on-screen text: en.json (English), hi.json (Hindi)
+├── prisma/             Database schema and seed scripts
+├── public/             Icons, images, dataset downloads, service worker
+├── docker/             Container start-up script
+├── scripts/            Data import, icon generation, test runner
+├── tests/unit/         Vitest unit tests
+└── e2e/                Playwright browser tests
+```
+
+## 🚀 Quick start
 
 ```bash
 npm install
@@ -63,7 +164,7 @@ npm run dev        # http://localhost:3000
 
 Copy `.env.example` to `.env` first if `.env` is missing.
 
-## Demo logins (OTP shown on screen and in the server console in dev)
+### Demo logins (local demo data; OTP shown on screen and in the server console in dev)
 
 | Role | Phone |
 |---|---|
@@ -74,7 +175,7 @@ Copy `.env.example` to `.env` first if `.env` is missing.
 
 Any other 10-digit number signs up as a new farmer. Public verify page example: `/verify/DEMO0001`.
 
-## Environment variables
+## ⚙️ Environment variables
 
 | Name | Purpose |
 |---|---|
@@ -86,21 +187,21 @@ Any other 10-digit number signs up as a new farmer. Public verify page example: 
 | `MSG91_AUTH_KEY`, `MSG91_SENDER_ID`, `MSG91_TEMPLATE_<NAME>` / `MSG91_TEMPLATE_ID` | MSG91 stub (DLT templates) |
 | `SHOW_DEV_OTP=1` | show OTPs on screen in a production demo using the console provider |
 
-## Scripts
+## 🧪 Scripts and tests
 
 - `npm run lint`, `npm run typecheck`, `npm test` (Vitest: ratings, recommendations, rules, OTP, booking service including the 20-concurrent-bookings capacity test)
 - `npm run test:e2e:install` once, then `npm run test:e2e` (builds into `.next-e2e`, uses `prisma/e2e.db`, port 3100)
 - `node scripts/make-icons.mjs` regenerates PWA icons
 
-## Languages
+## 🌐 Languages
 
 Each `messages/<code>.json` is a language; add a file (copy `en.json`, translate, set `meta.languageName`) and rebuild. `tests/unit/i18n.test.ts` checks that every language has the same keys and placeholders.
 
-## Soil rating ranges
+## 📏 Soil rating ranges
 
 Defaults are in `src/config/soil-ranges.ts` and can be overridden at Admin → Rating ranges. **They must be verified with the partner lab.** Recommendation rules are in `src/config/recommendation-rules.ts` and crop doses in `src/config/crops.ts`.
 
-## SOIL CARE datasets (real Indian reference data)
+## 📊 SOIL CARE datasets (real Indian reference data)
 
 The app ships with the SOIL CARE dataset collection (retrieved 2026-12-15), converted to `src/data/soilcare/*.json`:
 
@@ -118,7 +219,7 @@ Synthetic demo records are labelled everywhere (names "Demo farmer FRM-SYN-…",
 
 To refresh the data from a newer copy of the collection: `npm run data:soilcare -- "<path to SOIL_CARE_DATA>"`.
 
-## Deploying with Dokploy (Docker)
+## 🐳 Deploying with Dokploy (Docker)
 
 1. In Dokploy create an **Application**, connect this GitHub repo, and set **Build Type = Dockerfile** (path `Dockerfile`).
 2. Add a **volume** (Advanced → Mounts): volume mount at `/app/data`. The SQLite database lives there, so it survives redeploys.
@@ -137,6 +238,9 @@ To refresh the data from a newer copy of the collection: `npm run data:soilcare 
 5. **Reminders**: add a Dokploy *Schedule* (or any cron) that runs daily at 18:00 IST:
    `curl -fsS -H "Authorization: Bearer $CRON_SECRET" https://your-domain.example/api/cron/reminders`
 
+> [!WARNING]
+> With `SHOW_DEV_OTP=1` **and** `SEED_DEMO_DATA=1`, anyone can sign in as the demo admin (9000000001). Use both only on a demo site with no real users.
+
 `SEED_CATALOG=1` is safe on a live database: labs (by code) and test types (by name) that already exist are left as they are, and existing slots are never touched. Left on, it also keeps the slot calendar filled 4 weeks ahead after each restart (`CATALOG_SLOT_DAYS` changes the window). Locally: `npm run db:catalog`.
 
 The container creates/updates database tables on every start (`prisma db push`; set `SKIP_DB_PUSH=1` to turn this off).
@@ -145,9 +249,25 @@ The container creates/updates database tables on every start (`prisma db push`; 
 
 **Docker Compose:** `docker-compose.yml` runs the same image with a named volume; use Dokploy's *Compose* type or locally: `SESSION_SECRET=$(openssl rand -hex 32) docker compose up --build`.
 
-## Deploying (Vercel + Neon/Supabase Postgres)
+## ▲ Deploying (Vercel + Neon/Supabase Postgres)
 
 1. Create a Postgres database and set `DATABASE_URL`, `SESSION_SECRET`, `CRON_SECRET`, `APP_URL`.
 2. Run `npm run db:pg:schema` and set the Vercel build command to `prisma generate --schema prisma/postgres/schema.prisma && next build`. Then push the schema once with `npx prisma db push --schema prisma/postgres/schema.prisma`.
 3. Optional demo data: `SEED_ALLOW_REMOTE=1 npx tsx prisma/seed.ts` (this deletes all existing data).
 4. `vercel.json` schedules the reminder cron daily at 18:00 IST.
+
+## 🔭 Future work
+
+- Add more crop information and soil-data analysis.
+- Set up and test real SMS delivery through MSG91 or another provider. Login codes are only printed to the server log or shown on screen for now.
+- Explore soil-health and fertiliser recommendations based on larger-scale analysis.
+
+---
+
+<div align="center">
+
+**Making soil testing accessible, efficient and digital.**
+
+Made with 🌾 by Group 13 · Dept. of AI & ML · Acharya Institute of Technology, Bengaluru
+
+</div>
